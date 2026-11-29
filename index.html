@@ -1869,11 +1869,32 @@ GM.k=function(el,x,gid,lab){const pool=KJ.filter(k=>k[0]===lab),st=k=>S.gx['漢�
 {const rp=renderParent;renderParent=function(){rp();const par=$('#par');
   const kinds=['予想','なぜ','仕分け','白地図','手書き記述','手書き（なぜ）','漢字'];
   const rows=kinds.map(kd=>{const ks=Object.keys(S.gx).filter(k=>k.startsWith(kd+'｜'));if(!ks.length)return'';const ok=ks.filter(k=>S.gx[k].last).length,ng=ks.filter(k=>!S.gx[k].last).map(k=>k.split('｜')[1]);return`<tr><td>${kd}</td><td>○${ok}　×${ng.length}</td><td class="note">${ng.length?'まだ：'+ng.join('、'):''}</td></tr>`}).join('');
-  const first=$('b',par).nextElementSibling;first.insertAdjacentHTML('afterend',`<p class="note">要点の中には、予想・なぜ？をつなぐ・仕分けのギミックと、写真（ふせんを全部めくると表示。Wikipediaの記事の代表画像を通信で取得）を組みこんでいます。白地図・漢字・一文の手書き（Apple Pencil対応）も、関係する要点の場所に入れています。</p><b>ギミックと手書き（項目ごとの直近の結果）</b><table>${rows||'<tr><td class="note">まだ記録がありません</td></tr>'}</table><div class="btns"><button class="btn ghost" id="phall">写真の一覧を確かめる（${PHOTO.length}枚）</button></div><div id="phlist" class="phgrid"></div>`);
+  const first=$('b',par).nextElementSibling;first.insertAdjacentHTML('afterend',`<p class="note">要点の中には、予想・なぜ？をつなぐ・仕分けのギミックと、写真（ふせんを全部めくると表示。Wikipediaの記事の代表画像を通信で取得）を組みこんでいます。白地図・漢字・一文の手書き（Apple Pencil対応）も、関係する要点の場所に入れています。</p><p class="note">端末間の同期（iPhoneとiPadで進み具合をそろえる）：<span id="syncst">${Gas.url?SYNC.st:'記録先のURLが未設定です'}</span></p><b>ギミックと手書き（項目ごとの直近の結果）</b><table>${rows||'<tr><td class="note">まだ記録がありません</td></tr>'}</table><div class="btns"><button class="btn ghost" id="phall">写真の一覧を確かめる（${PHOTO.length}枚）</button></div><div id="phlist" class="phgrid"></div>`);
   $('#phall').onclick=()=>{Snd.tick();const h=$('#phlist');h.innerHTML='';PHOTO.forEach((p,i)=>{const d=document.createElement('div');h.appendChild(d);phFig(d,i).then(ok=>{if(!ok)d.innerHTML=`<div class="note">× 取得できず：${p[1]}（${p[0]}）</div>`})})};
-  const pb=$('#preset'),old=pb.onclick;pb.onclick=()=>{if(pb.dataset.sure){S.gm={};S.gx={}}old()}}}
+  const pb=$('#preset'),old=pb.onclick;pb.onclick=()=>{const sure=pb.dataset.sure;if(sure){S.gm={};S.gx={}}old();if(sure){SYNC.reset();save()}}}}
 {const ts=tsv;tsv=function(){const x=new Date(),now=`${x.getFullYear()}/${x.getMonth()+1}/${x.getDate()} ${x.getHours()}:${String(x.getMinutes()).padStart(2,'0')}`;return ts()+Object.keys(S.gx).map(k=>'\n'+[now,k.split('｜')[0],k.split('｜')[1],`正解${S.gx[k].ok}／不正解${S.gx[k].ng}`].join('\t')).join('')}}
 
-boot();
+/* ---------- 端末をまたぐ同期（スプレッドシートの「同期」シート経由） ---------- */
+const SYNC={base:null,sent:'',st:'まだ取得していません',hid:0,
+ merge(a,b){let ch=false;['reveal','gm'].forEach(k=>{a[k]=a[k]||{};for(const x in(b[k]||{}))if(!a[k][x]){a[k][x]=1;ch=true}});
+  ['quiz','gx'].forEach(k=>{a[k]=a[k]||{};for(const x in(b[k]||{})){const p=a[k][x],q=b[k][x];if(!p){a[k][x]=Object.assign({},q);ch=true;continue}const more=(q.ok+q.ng)>(p.ok+p.ng);if(q.ok>p.ok){p.ok=q.ok;ch=true}if(q.ng>p.ng){p.ng=q.ng;ch=true}if(more&&'last'in q&&p.last!==q.last){p.last=q.last;ch=true}}});
+  const seen={};a.dojo=a.dojo||[];a.dojo.forEach(x=>seen[x.id+'|'+x.t]=1);(b.dojo||[]).forEach(x=>{if(!seen[x.id+'|'+x.t]){seen[x.id+'|'+x.t]=1;a.dojo.push(x);ch=true}});if(ch)a.dojo.sort((x,y)=>x.t-y.t);return ch},
+ diff(){const B=this.base||{},d={ep:S.ep||0,reveal:{},gm:{},quiz:{},gx:{},dojo:[]};let n=0;
+  ['reveal','gm'].forEach(k=>{for(const x in S[k])if(!(B[k]||{})[x]){d[k][x]=1;n++}});
+  ['quiz','gx'].forEach(k=>{for(const x in S[k]){const p=(B[k]||{})[x],q=S[k][x];if(!p||q.ok>p.ok||q.ng>p.ng){d[k][x]=q;n++}}});
+  const seen={};(B.dojo||[]).forEach(x=>seen[x.id+'|'+x.t]=1);S.dojo.forEach(x=>{if(!seen[x.id+'|'+x.t]){d.dojo.push(x);n++}});return n?d:null},
+ get(){const u=Gas.url+(Gas.url.includes('?')?'&':'?')+'sync=1';return fetch(u,{redirect:'follow'}).then(r=>r.json()).catch(()=>new Promise((res,rej)=>{const cb='__chirisync'+Date.now(),s=document.createElement('script'),end=()=>{delete window[cb];s.remove()};window[cb]=o=>{end();res(o)};s.onerror=()=>{end();rej()};s.src=u+'&callback='+cb;document.head.appendChild(s);setTimeout(()=>{if(window[cb]){end();rej()}},8000)}))},
+ pull(){if(!Gas.url||!navigator.onLine)return Promise.resolve();return this.get().then(r=>{if(!r||typeof r!=='object')throw 0;
+   let ch=false;if((r.ep||0)>(S.ep||0)){S.reveal={};S.gm={};S.quiz={};S.gx={};S.dojo=[];S.ep=r.ep;ch=true}
+   this.base=JSON.parse(JSON.stringify(r));if((r.ep||0)===(S.ep||0)&&this.merge(S,r))ch=true;
+   const x=new Date();this.st=`最後に取得：${x.getHours()}:${String(x.getMinutes()).padStart(2,'0')}`;
+   if(ch){save();CHS.forEach(c=>c.labs.forEach(l=>renderKP(l.id)));homeProg();if(cur==='parent')renderParent()}this.push()}).catch(()=>{this.st='取得できません（Apps Scriptを新しいコードに更新して、デプロイし直してください）'}).then(()=>{const e=$('#syncst');if(e)e.textContent=this.st})},
+ push(){if(!Gas.url||!this.base||!navigator.onLine)return;const d=this.diff();if(!d)return;const body=JSON.stringify({state:d});if(body===this.sent)return;this.sent=body;
+  fetch(Gas.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:body.length<60000}).catch(()=>{this.sent=''})},
+ reset(){S.ep=Date.now();this.base={ep:S.ep};this.sent='';if(Gas.url)fetch(Gas.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({reset:true,ep:S.ep})}).catch(()=>{})},
+ start(){this.pull();setInterval(()=>this.push(),5000);addEventListener('online',()=>this.pull());
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){this.hid=Date.now();this.push()}else if(Date.now()-this.hid>60000)this.pull()});addEventListener('pagehide',()=>this.push())}};
+
+boot();SYNC.start();
 </script>
 </body></html>

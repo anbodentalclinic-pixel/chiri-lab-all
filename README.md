@@ -46,14 +46,76 @@ index.html・icon.png・.nojekyll・README.md をリポジトリ直下に置き�
    アプリの「保護者」画面の入力欄に貼り付けても同じです
 
 ```js
+// 「美咲 地理 学習記録」用 Apps Script（記録の追記 ＋ 端末間の同期）
 function doPost(e) {
   const d = JSON.parse(e.postData.contents);
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const sh = ss.getSheetByName('記録') || ss.insertSheet('記録');
-  if (sh.getLastRow() === 0) sh.appendRow(d.head);
-  if (d.rows.length) sh.getRange(sh.getLastRow() + 1, 1, d.rows.length, d.rows[0].length).setValues(d.rows);
+  if (d.rows && d.rows.length) {
+    const sh = ss.getSheetByName('記録') || ss.insertSheet('記録');
+    if (sh.getLastRow() === 0) sh.appendRow(d.head);
+    sh.getRange(sh.getLastRow() + 1, 1, d.rows.length, d.rows[0].length).setValues(d.rows);
+  }
+  if (d.reset || d.state) {
+    const lock = LockService.getScriptLock();
+    lock.waitLock(20000);
+    try {
+      const cur = readState_(ss);
+      if (d.reset) { if ((d.ep || 0) > (cur.ep || 0)) writeState_(ss, { ep: d.ep }); }
+      else if ((d.state.ep || 0) > (cur.ep || 0)) writeState_(ss, merge_({ ep: d.state.ep }, d.state));
+      else if ((d.state.ep || 0) === (cur.ep || 0)) writeState_(ss, merge_(cur, d.state));
+    } finally { lock.releaseLock(); }
+  }
   return ContentService.createTextOutput('ok');
 }
+function doGet(e) {
+  const out = JSON.stringify(readState_(SpreadsheetApp.getActiveSpreadsheet()));
+  const cb = e && e.parameter && e.parameter.callback;
+  if (cb && /^[A-Za-z0-9_]+$/.test(cb)) return ContentService.createTextOutput(cb + '(' + out + ')').setMimeType(ContentService.MimeType.JAVASCRIPT);
+  return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
+}
+function syncSheet_(ss) { return ss.getSheetByName('同期') || ss.insertSheet('同期'); }
+function readState_(ss) {
+  const sh = syncSheet_(ss), n = sh.getLastRow();
+  if (!n) return {};
+  try { return JSON.parse(sh.getRange(1, 1, n, 1).getValues().map(function (r) { return r[0]; }).join('')); } catch (err) { return {}; }
+}
+function writeState_(ss, o) {
+  const sh = syncSheet_(ss), s = JSON.stringify(o), rows = [];
+  for (let i = 0; i < s.length; i += 40000) rows.push([s.slice(i, i + 40000)]);
+  sh.clearContents();
+  sh.getRange(1, 1, rows.length, 1).setNumberFormat('@').setValues(rows);
+}
+function merge_(a, b) {
+  ['reveal', 'gm'].forEach(function (k) { a[k] = a[k] || {}; for (const x in (b[k] || {})) a[k][x] = 1; });
+  ['quiz', 'gx'].forEach(function (k) {
+    a[k] = a[k] || {};
+    for (const x in (b[k] || {})) {
+      const p = a[k][x], q = b[k][x];
+      if (!p) { a[k][x] = q; continue; }
+      const more = (q.ok + q.ng) > (p.ok + p.ng);
+      p.ok = Math.max(p.ok, q.ok); p.ng = Math.max(p.ng, q.ng);
+      if (more && 'last' in q) p.last = q.last;
+    }
+  });
+  const seen = {}; a.dojo = a.dojo || [];
+  a.dojo.forEach(function (x) { seen[x.id + '|' + x.t] = 1; });
+  (b.dojo || []).forEach(function (x) { if (!seen[x.id + '|' + x.t]) { seen[x.id + '|' + x.t] = 1; a.dojo.push(x); } });
+  a.dojo.sort(function (x, y) { return x.t - y.t; });
+  if (a.dojo.length > 600) a.dojo = a.dojo.slice(-600);
+  return a;
+}
 ```
+
+### 端末をまたいだ同期（iPhoneとiPad）
+
+上のコードは、記録の追記に加えて、進み具合を「同期」シートに保存します（中身は機械用の文字列なので、さわらないでください）。
+
+- アプリを開いたとき（と、1分以上はなれてもどったとき）に、ほかの端末の進み具合を取りこみます
+- 答えると、数秒後にその端末の分を送ります。通信できないときは、次につながったときに送ります
+- 要点の空らん・予想・ギミックの✓・道場の記録は足し合わせます。正解・不正解の回数は、両方の端末で通信なしに進めたときだけ少なく数えることがあります（正確な回数は「記録」シート）
+- 保護者画面の「記録をリセット」は、ほかの端末にも次に開いたときに伝わります
+- どの端末も、一度だけ `?gas=…` つきのアドレスで開いて記録先を設定してください
+
+以前のコードから入れかえたときは、**デプロイ → デプロイを管理 → 編集（鉛筆）→ バージョン「新バージョン」→ デプロイ** で更新します（URLは変わりません）。
 
 「章別まとめ」「復習リスト」「日ごと」のシートは「記録」から自動で集計されます。URLを知っている人は誰でも記録を書きこめるので、URLは公開しないでください。通信できないときの記録は端末にためて、次につながったときに送ります。
