@@ -126,6 +126,69 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px
 #nav2 button.on{background:var(--gold);color:#22180a}
 .chtile{display:block;width:100%;margin:10px 0}
 .chtile b{font-size:17px}
+
+/* ===== v2：解説に組みこむギミック・写真・Apple Pencil ===== */
+.kp li.lock{filter:blur(5px);opacity:.55;pointer-events:none;user-select:none}
+.kp li.gmk{background:#eef4fb;border:1.5px solid #9dbbe0;padding:10px 12px 12px}
+.kp li.gmk.gm-c{background:#f1f7ee;border-color:#a4c79a}
+.kp li.gmk.gm-s{background:#fbf1f4;border-color:#dfa9bb}
+.gh{font-size:12px;font-weight:800;letter-spacing:.06em;color:#2a5b93;display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.kp li.gmk.gm-m{background:#fff8e6;border-color:#e2c16a}.kp li.gmk.gm-k{background:#f3f0fa;border-color:#b3a6d9}.gm-m .gh{color:#8a6a12}.gm-k .gh{color:#5b4a9a}
+.gm-c .gh{color:#3d7a2f}.gm-s .gh{color:#a8456a}
+.gh .dn{background:#1c9b63;color:#fff;border-radius:999px;padding:0 8px;font-size:11px;letter-spacing:0}
+.gmk .q{margin:2px 0 8px;font-size:15px}
+.gmk .opt{font-size:14.5px;padding:9px 11px}
+.chn{display:flex;flex-direction:column;gap:0;margin:4px 0}
+.chn .st{background:#fff;border:1.5px solid #6fae5f;border-radius:10px;padding:7px 10px;font-size:14px;animation:pop .3s}
+.chn .ar{text-align:center;color:#3d7a2f;font-weight:800;line-height:1.1;font-size:15px}
+.pool{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.pool button{text-align:left;font:inherit;font-size:14px;color:var(--ink);background:#fff;border:1.5px dashed #9bb;border-radius:10px;padding:8px 10px}
+.pool .nx1{font-size:12px;color:var(--sub);margin:2px 0}
+.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.scard{background:#fff;border:2px solid #c8798f;border-radius:12px;padding:12px;text-align:center;font-weight:700;font-size:16px;min-height:52px;display:flex;align-items:center;justify-content:center;margin:4px 0 8px}
+.scard.fly{animation:fly .28s ease-in forwards}
+@keyframes fly{to{opacity:0;transform:translateY(26px) scale(.8)}}
+.bins{display:grid;gap:8px}
+.bin{font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 6px;font-weight:700;font-size:14px;min-height:56px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bin small{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;font-weight:500}
+.bin small span{font-size:10.5px;background:#f3dfe6;border-radius:6px;padding:0 5px;line-height:1.6}
+.bin.hit{border-color:#1c9b63;background:#e2f6ea}.bin.miss{border-color:var(--red);background:#fde6df}
+.gmk .wmodel{background:#fff;border-left:4px solid #6fae5f;border-radius:0 8px 8px 0;padding:7px 10px;font-size:14px;margin-top:8px}
+.phs{margin-top:8px}
+.phs.two{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:start}.phs.two .phf img{height:170px}
+.phh{font-size:11.5px;color:#9a8f7a}
+.phb{font:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;color:var(--ink)}
+.phf{margin:6px 0 0;border-radius:10px;overflow:hidden;background:#111;animation:fade .5s}
+.phf img{display:block;width:100%;max-height:300px;object-fit:cover}
+.phf figcaption{background:#1c2b36;color:#e8f1f8;font-size:12px;padding:5px 9px;line-height:1.5}
+.phf figcaption a{color:#9cc7e6}
+.phgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.penfoot{background:#fff8e6;border:1.5px solid #e2c16a;border-radius:12px;padding:10px 12px;margin:14px 0 4px}
+/* 手書きパッド */
+.pad{margin:8px 0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pad canvas{display:block;width:100%;background:#fff;border:1.5px solid #cdbf9f;border-radius:10px;touch-action:none;cursor:crosshair}
+.padbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.pb{font:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:5px 11px}
+.pb.on{background:var(--sea);color:#fff;border-color:var(--sea)}
+.padbar .pm{font-size:11.5px;color:var(--sub)}
+.kjq{text-align:center;margin:4px 0}
+.kjq .yomi{font-size:26px;font-weight:800;letter-spacing:.08em}
+.kjq .hint{font-size:13px;color:var(--sub)}
+.kjans{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:46px;font-weight:600;text-align:center;letter-spacing:.12em;line-height:1.3;color:var(--red);overflow-wrap:anywhere}
+.mtgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mt{font:inherit;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px;color:var(--ink);font-size:13.5px;font-weight:700}
+.mt small{display:block;font-weight:500;color:var(--sub);font-size:11.5px}
+.mt.dn{border-color:#1c9b63;background:#eefaf3}
+.chk{display:block;padding:3px 0;font-size:14px}
+.chk input{transform:scale(1.25);margin-right:8px}
+.pentabs{display:flex;gap:6px;margin:8px 0}
+.pentabs button{flex:1;font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 4px}
+.pentabs button.on{background:var(--sea);border-color:var(--sea);color:#fff}
+.wq{display:block;width:100%;text-align:left;font:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin:6px 0;color:var(--ink);font-size:14px}
+.wq small{color:var(--sub);display:block}
+.wq.dn{border-color:#1c9b63;background:#eefaf3}
+@media(min-width:700px){.bins.b4{grid-template-columns:repeat(4,1fr)}.mtgrid{grid-template-columns:1fr 1fr 1fr}}
 </style></head><body>
 <script>// https://d3js.org/d3-array/ v3.2.5 Copyright 2010-2026 Mike Bostock
 !function(t,n){"object"==typeof exports&&"undefined"!=typeof module?n(exports):"function"==typeof define&&define.amd?define(["exports"],n):n((t="undefined"!=typeof globalThis?globalThis:t||self).d3=t.d3||{})}(this,function(t){"use strict";function n(t,n){return null==t||null==n?NaN:t<n?-1:t>n?1:t>=n?0:NaN}function r(t,n){return null==t||null==n?NaN:n<t?-1:n>t?1:n>=t?0:NaN}function e(t){let e,f,i;function u(t,n,r=0,o=t.length){if(r<o){if(0!==e(n,n))return o;do{const e=r+o>>>1;f(t[e],n)<0?r=e+1:o=e}while(r<o)}return r}return 2!==t.length?(e=n,f=(r,e)=>n(t(r),e),i=(n,r)=>t(n)-r):(e=t===n||t===r?t:o,f=t,i=t),{left:u,center:function(t,n,r=0,e=t.length){const o=u(t,n,r,e-1);return o>r&&i(t[o-1],n)>-i(t[o],n)?o-1:o},right:function(t,n,r=0,o=t.length){if(r<o){if(0!==e(n,n))return o;do{const e=r+o>>>1;f(t[e],n)<=0?r=e+1:o=e}while(r<o)}return r}}}function o(){return 0}function f(t){return null===t?NaN:+t}const i=e(n),u=i.right,l=i.left,c=e(f).center;const s=h(y),a=h(function(t){const n=y(t);return(t,r,e,o,f)=>{n(t,r,(e<<=2)+0,(o<<=2)+0,f<<=2),n(t,r,e+1,o+1,f),n(t,r,e+2,o+2,f),n(t,r,e+3,o+3,f)}});function h(t){return function(n,r,e=r){if(!((r=+r)>=0))throw new RangeError("invalid rx");if(!((e=+e)>=0))throw new RangeError("invalid ry");let{data:o,width:f,height:i}=n;if(!((f=Math.floor(f))>=0))throw new RangeError("invalid width");if(!((i=Math.floor(void 0!==i?i:o.length/f))>=0))throw new RangeError("invalid height");if(!f||!i||!r&&!e)return n;const u=r&&t(r),l=e&&t(e),c=o.slice();return u&&l?(d(u,c,o,f,i),d(u,o,c,f,i),d(u,c,o,f,i),p(l,o,c,f,i),p(l,c,o,f,i),p(l,o,c,f,i)):u?(d(u,o,c,f,i),d(u,c,o,f,i),d(u,o,c,f,i)):l&&(p(l,o,c,f,i),p(l,c,o,f,i),p(l,o,c,f,i)),n}}function d(t,n,r,e,o){for(let f=0,i=e*o;f<i;)t(n,r,f,f+=e,1)}function p(t,n,r,e,o){for(let f=0,i=e*o;f<e;++f)t(n,r,f,f+i,e)}function y(t){const n=Math.floor(t);if(n===t)return function(t){const n=2*t+1;return(r,e,o,f,i)=>{if(!((f-=i)>=o))return;let u=t*e[o];const l=i*t;for(let t=o,n=o+l;t<n;t+=i)u+=e[Math.min(f,t)];for(let t=o,c=f;t<=c;t+=i)u+=e[Math.min(f,t+l)],r[t]=u/n,u-=e[Math.max(o,t-l)]}}(t);const r=t-n,e=2*t+1;return(t,o,f,i,u)=>{if(!((i-=u)>=f))return;let l=n*o[f];const c=u*n,s=c+u;for(let t=f,n=f+c;t<n;t+=u)l+=o[Math.min(i,t)];for(let n=f,a=i;n<=a;n+=u)l+=o[Math.min(i,n+c)],t[n]=(l+r*(o[Math.max(f,n-s)]+o[Math.min(i,n+s)]))/e,l-=o[Math.max(f,n-c)]}}function m(t,n){let r=0;if(void 0===n)for(let n of t)null!=n&&(n=+n)>=n&&++r;else{let e=-1;for(let o of t)null!=(o=n(o,++e,t))&&(o=+o)>=o&&++r}return r}function g(t){return 0|t.length}function v(t){return!(t>0)}function M(t){return"object"!=typeof t||"length"in t?t:Array.from(t)}function w(t,n){let r,e=0,o=0,f=0;if(void 0===n)for(let n of t)null!=n&&(n=+n)>=n&&(r=n-o,o+=r/++e,f+=r*(n-o));else{let i=-1;for(let u of t)null!=(u=n(u,++i,t))&&(u=+u)>=u&&(r=u-o,o+=r/++e,f+=r*(u-o))}if(e>1)return f/(e-1)}function b(t,n){const r=w(t,n);return r?Math.sqrt(r):r}function A(t,n){let r,e;if(void 0===n)for(const n of t)null!=n&&(void 0===r?n>=n&&(r=e=n):(r>n&&(r=n),e<n&&(e=n)));else{let o=-1;for(let f of t)null!=(f=n(f,++o,t))&&(void 0===r?f>=f&&(r=e=f):(r>f&&(r=f),e<f&&(e=f)))}return[r,e]}class x{constructor(){this._partials=new Float64Array(32),this._n=0}add(t){const n=this._partials;let r=0;for(let e=0;e<this._n&&e<32;e++){const o=n[e],f=t+o,i=Math.abs(t)<Math.abs(o)?t-(f-o):o-(f-t);i&&(n[r++]=i),t=f}return n[r]=t,this._n=r+1,this}valueOf(){const t=this._partials;let n,r,e,o=this._n,f=0;if(o>0){for(f=t[--o];o>0&&(n=f,r=t[--o],f=n+r,e=r-(f-n),!e););o>0&&(e<0&&t[o-1]<0||e>0&&t[o-1]>0)&&(r=2*e,n=f+r,r==n-f&&(f=n))}return f}}class InternMap extends Map{constructor(t,n=S){if(super(),Object.defineProperties(this,{_intern:{value:new Map},_key:{value:n}}),null!=t)for(const[n,r]of t)this.set(n,r)}get(t){return super.get(N(this,t))}has(t){return super.has(N(this,t))}set(t,n){return super.set(E(this,t),n)}delete(t){return super.delete(_(this,t))}}class InternSet extends Set{constructor(t,n=S){if(super(),Object.defineProperties(this,{_intern:{value:new Map},_key:{value:n}}),null!=t)for(const n of t)this.add(n)}has(t){return super.has(N(this,t))}add(t){return super.add(E(this,t))}delete(t){return super.delete(_(this,t))}}function N({_intern:t,_key:n},r){const e=n(r);return t.has(e)?t.get(e):r}function E({_intern:t,_key:n},r){const e=n(r);return t.has(e)?t.get(e):(t.set(e,r),r)}function _({_intern:t,_key:n},r){const e=n(r);return t.has(e)&&(r=t.get(e),t.delete(e)),r}function S(t){return null!==t&&"object"==typeof t?t.valueOf():t}function k(t){return t}function T(t,...n){return O(t,k,k,n)}function F(t,...n){return O(t,Array.from,k,n)}function I(t,n){for(let r=1,e=n.length;r<e;++r)t=t.flatMap(t=>t.pop().map(([n,r])=>[...t,n,r]));return t}function j(t,n,...r){return O(t,k,n,r)}function q(t,n,...r){return O(t,Array.from,n,r)}function R(t){if(1!==t.length)throw new Error("duplicate key");return t[0]}function O(t,n,r,e){return function t(o,f){if(f>=e.length)return r(o);const i=new InternMap,u=e[f++];let l=-1;for(const t of o){const n=u(t,++l,o),r=i.get(n);r?r.push(t):i.set(n,[t])}for(const[n,r]of i)i.set(n,t(r,f));return n(i)}(t,0)}function U(t,n){return Array.from(n,n=>t[n])}function L(t,...n){if("function"!=typeof t[Symbol.iterator])throw new TypeError("values is not iterable");t=Array.from(t);let[r]=n;if(r&&2!==r.length||n.length>1){const e=Uint32Array.from(t,(t,n)=>n);return n.length>1?(n=n.map(n=>t.map(n)),e.sort((t,r)=>{for(const e of n){const n=z(e[t],e[r]);if(n)return n}})):(r=t.map(r),e.sort((t,n)=>z(r[t],r[n]))),U(t,e)}return t.sort(P(r))}function P(t=n){if(t===n)return z;if("function"!=typeof t)throw new TypeError("compare is not a function");return(n,r)=>{const e=t(n,r);return e||0===e?e:(0===t(r,r))-(0===t(n,n))}}function z(t,n){return(null==t||!(t>=t))-(null==n||!(n>=n))||(t<n?-1:t>n?1:0)}var C=Array.prototype.slice;function D(t){return()=>t}const G=Math.sqrt(50),B=Math.sqrt(10),H=Math.sqrt(2);function J(t,n,r){const e=(n-t)/Math.max(0,r),o=Math.floor(Math.log10(e)),f=e/Math.pow(10,o),i=f>=G?10:f>=B?5:f>=H?2:1;let u,l,c;return o<0?(c=Math.pow(10,-o)/i,u=Math.round(t*c),l=Math.round(n*c),u/c<t&&++u,l/c>n&&--l,c=-c):(c=Math.pow(10,o)*i,u=Math.round(t/c),l=Math.round(n/c),u*c<t&&++u,l*c>n&&--l),l<u&&.5<=r&&r<2?J(t,n,2*r):[u,l,c]}function K(t,n,r){if(!((r=+r)>0))return[];if((t=+t)===(n=+n))return[t];const e=n<t,[o,f,i]=e?J(n,t,r):J(t,n,r);if(!(f>=o))return[];const u=f-o+1,l=new Array(u);if(e)if(i<0)for(let t=0;t<u;++t)l[t]=(f-t)/-i;else for(let t=0;t<u;++t)l[t]=(f-t)*i;else if(i<0)for(let t=0;t<u;++t)l[t]=(o+t)/-i;else for(let t=0;t<u;++t)l[t]=(o+t)*i;return l}function Q(t,n,r){return J(t=+t,n=+n,r=+r)[2]}function V(t,n,r){let e;for(;;){const o=Q(t,n,r);if(o===e||0===o||!isFinite(o))return[t,n];if(o>0){const r=Math.ceil(t/o),e=Math.floor(n/o);t=(r-(r*o>t))*o,n=(e+(e*o<n))*o}else if(o<0){const r=-o,e=Math.ceil(t*r),f=Math.floor(n*r);t=(e-(e/r>t))/r,n=(f+(f/r<n))/r}e=o}}function W(t){return Math.max(1,Math.ceil(Math.log(m(t))/Math.LN2)+1)}function X(){var t=k,n=A,r=W;function e(e){Array.isArray(e)||(e=Array.from(e));var o,f,i,l=e.length,c=new Array(l);for(o=0;o<l;++o)c[o]=t(e[o],o,e);var s=n(c),a=s[0],h=s[1],d=r(c,a,h);if(!Array.isArray(d)){const t=h,r=+d;if(n===A&&([a,h]=V(a,h,r)),(d=K(a,h,r))[0]<=a&&(i=Q(a,h,r)),d[d.length-1]>=h)if(t>=h&&n===A){const t=Q(a,h,r);isFinite(t)&&(t>0?h=(Math.floor(h/t)+1)*t:t<0&&(h=(Math.ceil(h*-t)+1)/-t))}else d.pop()}for(var p=d.length,y=0,m=p;d[y]<=a;)++y;for(;d[m-1]>h;)--m;(y||m<p)&&(d=d.slice(y,m),p=m-y);var g,v=new Array(p+1);for(o=0;o<=p;++o)(g=v[o]=[]).x0=o>0?d[o-1]:a,g.x1=o<p?d[o]:h;if(isFinite(i)){if(i>0)for(o=0;o<l;++o)null!=(f=c[o])&&a<=f&&f<=h&&v[Math.min(p,Math.floor((f-a)/i))].push(e[o]);else if(i<0)for(o=0;o<l;++o)if(null!=(f=c[o])&&a<=f&&f<=h){const t=Math.floor((a-f)*i);v[Math.min(p,t+(d[t]<=f))].push(e[o])}}else for(o=0;o<l;++o)null!=(f=c[o])&&a<=f&&f<=h&&v[u(d,f,0,p)].push(e[o]);return v}return e.value=function(n){return arguments.length?(t="function"==typeof n?n:D(n),e):t},e.domain=function(t){return arguments.length?(n="function"==typeof t?t:D([t[0],t[1]]),e):n},e.thresholds=function(t){return arguments.length?(r="function"==typeof t?t:D(Array.isArray(t)?C.call(t):t),e):r},e}function Y(t,n){let r;if(void 0===n)for(const n of t)null!=n&&(r<n||void 0===r&&n>=n)&&(r=n);else{let e=-1;for(let o of t)null!=(o=n(o,++e,t))&&(r<o||void 0===r&&o>=o)&&(r=o)}return r}function Z(t,n){let r,e=-1,o=-1;if(void 0===n)for(const n of t)++o,null!=n&&(r<n||void 0===r&&n>=n)&&(r=n,e=o);else for(let f of t)null!=(f=n(f,++o,t))&&(r<f||void 0===r&&f>=f)&&(r=f,e=o);return e}function $(t,n){let r;if(void 0===n)for(const n of t)null!=n&&(r>n||void 0===r&&n>=n)&&(r=n);else{let e=-1;for(let o of t)null!=(o=n(o,++e,t))&&(r>o||void 0===r&&o>=o)&&(r=o)}return r}function tt(t,n){let r,e=-1,o=-1;if(void 0===n)for(const n of t)++o,null!=n&&(r>n||void 0===r&&n>=n)&&(r=n,e=o);else for(let f of t)null!=(f=n(f,++o,t))&&(r>f||void 0===r&&f>=f)&&(r=f,e=o);return e}function nt(t,n,r=0,e=1/0,o){if(n=Math.floor(n),r=Math.floor(Math.max(0,r)),e=Math.floor(Math.min(t.length-1,e)),!(r<=n&&n<=e))return t;for(o=void 0===o?z:P(o);e>r;){if(e-r>600){const f=e-r+1,i=n-r+1,u=Math.log(f),l=.5*Math.exp(2*u/3),c=.5*Math.sqrt(u*l*(f-l)/f)*(i-f/2<0?-1:1);nt(t,n,Math.max(r,Math.floor(n-i*l/f+c)),Math.min(e,Math.floor(n+(f-i)*l/f+c)),o)}const f=t[n];let i=r,u=e;for(rt(t,r,n),o(t[e],f)>0&&rt(t,r,e);i<u;){for(rt(t,i,u),++i,--u;o(t[i],f)<0;)++i;for(;o(t[u],f)>0;)--u}0===o(t[r],f)?rt(t,r,u):(++u,rt(t,u,e)),u<=n&&(r=u+1),n<=u&&(e=u-1)}return t}function rt(t,n,r){const e=t[n];t[n]=t[r],t[r]=e}function et(t,r=n){let e,o=!1;if(1===r.length){let f;for(const i of t){const t=r(i);(o?n(t,f)>0:0===n(t,t))&&(e=i,f=t,o=!0)}}else for(const n of t)(o?r(n,e)>0:0===r(n,n))&&(e=n,o=!0);return e}function ot(t,n,r){if(t=Float64Array.from(function*(t,n){if(void 0===n)for(let n of t)null!=n&&(n=+n)>=n&&(yield n);else{let r=-1;for(let e of t)null!=(e=n(e,++r,t))&&(e=+e)>=e&&(yield e)}}(t,r)),(e=t.length)&&!isNaN(n=+n)){if(n<=0||e<2)return $(t);if(n>=1)return Y(t);var e,o=(e-1)*n,f=Math.floor(o),i=Y(nt(t,f).subarray(0,f+1));return i+($(t.subarray(f+1))-i)*(o-f)}}function ft(t,n,r=f){if(!isNaN(n=+n)){if(e=Float64Array.from(t,(n,e)=>f(r(t[e],e,t))),n<=0)return tt(e);if(n>=1)return Z(e);var e,o=Uint32Array.from(t,(t,n)=>n),i=e.length-1,u=Math.floor(i*n);return nt(o,u,0,i,(t,n)=>z(e[t],e[n])),(u=et(o.subarray(0,u+1),t=>e[t]))>=0?u:-1}}function it(t,n){return[t,n]}function ut(t,r=n){if(1===r.length)return tt(t,r);let e,o=-1,f=-1;for(const n of t)++f,(o<0?0===r(n,n):r(n,e)<0)&&(e=n,o=f);return o}var lt=ct(Math.random);function ct(t){return function(n,r=0,e=n.length){let o=e-(r=+r);for(;o;){const e=t()*o--|0,f=n[o+r];n[o+r]=n[e+r],n[e+r]=f}return n}}function st(t){if(!(o=t.length))return[];for(var n=-1,r=$(t,at),e=new Array(r);++n<r;)for(var o,f=-1,i=e[n]=new Array(o);++f<o;)i[f]=t[f][n];return e}function at(t){return t.length}function ht(t){return t instanceof InternSet?t:new InternSet(t)}function dt(t,n){const r=t[Symbol.iterator](),e=new Set;for(const t of n){const n=pt(t);if(e.has(n))continue;let o,f;for(;({value:o,done:f}=r.next());){if(f)return!1;const t=pt(o);if(e.add(t),Object.is(n,t))break}}return!0}function pt(t){return null!==t&&"object"==typeof t?t.valueOf():t}t.Adder=x,t.InternMap=InternMap,t.InternSet=InternSet,t.ascending=n,t.bin=X,t.bisect=u,t.bisectCenter=c,t.bisectLeft=l,t.bisectRight=u,t.bisector=e,t.blur=function(t,n){if(!((n=+n)>=0))throw new RangeError("invalid r");let r=t.length;if(!((r=Math.floor(r))>=0))throw new RangeError("invalid length");if(!r||!n)return t;const e=y(n),o=t.slice();return e(t,o,0,r,1),e(o,t,0,r,1),e(t,o,0,r,1),t},t.blur2=s,t.blurImage=a,t.count=m,t.cross=function(...t){const n="function"==typeof t[t.length-1]&&function(t){return n=>t(...n)}(t.pop()),r=(t=t.map(M)).map(g),e=t.length-1,o=new Array(e+1).fill(0),f=[];if(e<0||r.some(v))return f;for(;;){f.push(o.map((n,r)=>t[r][n]));let i=e;for(;++o[i]===r[i];){if(0===i)return n?f.map(n):f;o[i--]=0}}},t.cumsum=function(t,n){var r=0,e=0;return Float64Array.from(t,void 0===n?t=>r+=+t||0:o=>r+=+n(o,e++,t)||0)},t.descending=r,t.deviation=b,t.difference=function(t,...n){t=new InternSet(t);for(const r of n)for(const n of r)t.delete(n);return t},t.disjoint=function(t,n){const r=n[Symbol.iterator](),e=new InternSet;for(const n of t){if(e.has(n))return!1;let t,o;for(;({value:t,done:o}=r.next())&&!o;){if(Object.is(n,t))return!1;e.add(t)}}return!0},t.every=function(t,n){if("function"!=typeof n)throw new TypeError("test is not a function");let r=-1;for(const e of t)if(!n(e,++r,t))return!1;return!0},t.extent=A,t.fcumsum=function(t,n){const r=new x;let e=-1;return Float64Array.from(t,void 0===n?t=>r.add(+t||0):o=>r.add(+n(o,++e,t)||0))},t.filter=function(t,n){if("function"!=typeof n)throw new TypeError("test is not a function");const r=[];let e=-1;for(const o of t)n(o,++e,t)&&r.push(o);return r},t.flatGroup=function(t,...n){return I(F(t,...n),n)},t.flatRollup=function(t,n,...r){return I(q(t,n,...r),r)},t.fsum=function(t,n){const r=new x;if(void 0===n)for(let n of t)(n=+n)&&r.add(n);else{let e=-1;for(let o of t)(o=+n(o,++e,t))&&r.add(o)}return+r},t.greatest=et,t.greatestIndex=function(t,r=n){if(1===r.length)return Z(t,r);let e,o=-1,f=-1;for(const n of t)++f,(o<0?0===r(n,n):r(n,e)>0)&&(e=n,o=f);return o},t.group=T,t.groupSort=function(t,r,e){return(2!==r.length?L(j(t,r,e),([t,r],[e,o])=>n(r,o)||n(t,e)):L(T(t,e),([t,e],[o,f])=>r(e,f)||n(t,o))).map(([t])=>t)},t.groups=F,t.histogram=X,t.index=function(t,...n){return O(t,k,R,n)},t.indexes=function(t,...n){return O(t,Array.from,R,n)},t.intersection=function(t,...n){t=new InternSet(t),n=n.map(ht);t:for(const r of t)for(const e of n)if(!e.has(r)){t.delete(r);continue t}return t},t.least=function(t,r=n){let e,o=!1;if(1===r.length){let f;for(const i of t){const t=r(i);(o?n(t,f)<0:0===n(t,t))&&(e=i,f=t,o=!0)}}else for(const n of t)(o?r(n,e)<0:0===r(n,n))&&(e=n,o=!0);return e},t.leastIndex=ut,t.map=function(t,n){if("function"!=typeof t[Symbol.iterator])throw new TypeError("values is not iterable");if("function"!=typeof n)throw new TypeError("mapper is not a function");return Array.from(t,(r,e)=>n(r,e,t))},t.max=Y,t.maxIndex=Z,t.mean=function(t,n){let r=0,e=0;if(void 0===n)for(let n of t)null!=n&&(n=+n)>=n&&(++r,e+=n);else{let o=-1;for(let f of t)null!=(f=n(f,++o,t))&&(f=+f)>=f&&(++r,e+=f)}if(r)return e/r},t.median=function(t,n){return ot(t,.5,n)},t.medianIndex=function(t,n){return ft(t,.5,n)},t.merge=function(t){return Array.from(function*(t){for(const n of t)yield*n}(t))},t.min=$,t.minIndex=tt,t.mode=function(t,n){const r=new InternMap;if(void 0===n)for(let n of t)null!=n&&n>=n&&r.set(n,(r.get(n)||0)+1);else{let e=-1;for(let o of t)null!=(o=n(o,++e,t))&&o>=o&&r.set(o,(r.get(o)||0)+1)}let e,o=0;for(const[t,n]of r)n>o&&(o=n,e=t);return e},t.nice=V,t.pairs=function(t,n=it){const r=[];let e,o=!1;for(const f of t)o&&r.push(n(e,f)),e=f,o=!0;return r},t.permute=U,t.quantile=ot,t.quantileIndex=ft,t.quantileSorted=function(t,n,r=f){if((e=t.length)&&!isNaN(n=+n)){if(n<=0||e<2)return+r(t[0],0,t);if(n>=1)return+r(t[e-1],e-1,t);var e,o=(e-1)*n,i=Math.floor(o),u=+r(t[i],i,t);return u+(+r(t[i+1],i+1,t)-u)*(o-i)}},t.quickselect=nt,t.range=function(t,n,r){t=+t,n=+n,r=(o=arguments.length)<2?(n=t,t=0,1):o<3?1:+r;for(var e=-1,o=0|Math.max(0,Math.ceil((n-t)/r)),f=new Array(o);++e<o;)f[e]=t+e*r;return f},t.rank=function(t,r=n){if("function"!=typeof t[Symbol.iterator])throw new TypeError("values is not iterable");let e=Array.from(t);const o=new Float64Array(e.length);2!==r.length&&(e=e.map(r),r=n);const f=(t,n)=>r(e[t],e[n]);let i,u;return(t=Uint32Array.from(e,(t,n)=>n)).sort(r===n?(t,n)=>z(e[t],e[n]):P(f)),t.forEach((t,n)=>{const r=f(t,void 0===i?t:i);r>=0?((void 0===i||r>0)&&(i=t,u=n),o[t]=u):o[t]=NaN}),o},t.reduce=function(t,n,r){if("function"!=typeof n)throw new TypeError("reducer is not a function");const e=t[Symbol.iterator]();let o,f,i=-1;if(arguments.length<3){if(({done:o,value:r}=e.next()),o)return;++i}for(;({done:o,value:f}=e.next()),!o;)r=n(r,f,++i,t);return r},t.reverse=function(t){if("function"!=typeof t[Symbol.iterator])throw new TypeError("values is not iterable");return Array.from(t).reverse()},t.rollup=j,t.rollups=q,t.scan=function(t,n){const r=ut(t,n);return r<0?void 0:r},t.shuffle=lt,t.shuffler=ct,t.some=function(t,n){if("function"!=typeof n)throw new TypeError("test is not a function");let r=-1;for(const e of t)if(n(e,++r,t))return!0;return!1},t.sort=L,t.subset=function(t,n){return dt(n,t)},t.sum=function(t,n){let r=0;if(void 0===n)for(let n of t)(n=+n)&&(r+=n);else{let e=-1;for(let o of t)(o=+n(o,++e,t))&&(r+=o)}return r},t.superset=dt,t.thresholdFreedmanDiaconis=function(t,n,r){const e=m(t),o=ot(t,.75)-ot(t,.25);return e&&o?Math.ceil((r-n)/(2*o*Math.pow(e,-1/3))):1},t.thresholdScott=function(t,n,r){const e=m(t),o=b(t);return e&&o?Math.ceil((r-n)*Math.cbrt(e)/(3.49*o)):1},t.thresholdSturges=W,t.tickIncrement=Q,t.tickStep=function(t,n,r){r=+r;const e=(n=+n)<(t=+t),o=e?Q(n,t,r):Q(t,n,r);return(e?-1:1)*(o<0?1/-o:o)},t.ticks=K,t.transpose=st,t.union=function(...t){const n=new InternSet;for(const r of t)for(const t of r)n.add(t);return n},t.variance=w,t.zip=function(){return st(arguments)}});
@@ -1341,9 +1404,7 @@ function Dojo(ch,n){const DQ=ch.DQ,H0=()=>$('#dojo'+n);return{queue:[],
  draw(){const host=H0();if(!this.queue.length){host.onclick=null;host.innerHTML=`<div class="q">おつかれさま！ ${this.total}問中 はじめから正解 <b>${this.ok}</b>問</div><p>まちがえた問題の「ワークの番号」を、ワークで解き直そう。</p><div class="btns"><button class="btn djre">もう一度</button></div>`;$('.djre',host).onclick=()=>this.start();Snd.fan();burst(50);return}
   const qi=this.queue[0],Q=DQ[qi];const head=`<div style="display:flex;justify-content:space-between;align-items:center"><span><span class="tag">${Q.tag}</span>${Q.ref?`<span class="note">ワーク ${Q.ref}</span>`:''}</span><span class="note">のこり ${this.queue.length}</span></div>`;
   const done=ok=>{this.rec(Q.id,ok,Q.ref);if(ok){if(!this.retry[qi])this.ok++}else if(!this.retry[qi]){this.retry[qi]=1;this.queue.push(qi)}this.queue.shift()};
-  if(Q.w){host.onclick=null;host.innerHTML=head+`<div class="q">${Q.q}</div><textarea placeholder="ここに書くか、ノートに書いてから答えを見る"></textarea><div class="btns"><button class="btn djm">模範解答を見る</button></div><div class="fb"></div>`;
-   $('.djm',host).onclick=()=>{Snd.pop();$('.fb',host).innerHTML=`<div class="exp"><b>模範解答</b><br>${Q.model}<br><br><b>チェックポイント</b><br>${Q.pts.map(p=>'□ '+p).join('<br>')}</div><div class="q" style="margin-top:10px">自分の答えは？</div><div class="btns"><button class="btn alt" data-s="1">◎ 書けた</button><button class="btn ghost" data-s="0">△ 一部だけ</button><button class="btn ghost" data-s="0">× 書けなかった</button></div>`;
-    $('.fb',host).onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const ok=b.dataset.s==='1';ok?(Snd.ok(),burst()):Snd.tick();done(ok);this.draw()}};return}
+  if(Q.w){writeTask(host,head,Q,ok=>{ok?(Snd.ok(),burst()):Snd.tick();done(ok);this.draw()});return}
   const g=Q.gen?Q.gen():mc(Q.q,Q.o,0,Q.exp);host.innerHTML=head+`<div class="q">${g.q}</div><div class="opts">${g.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div class="fb"></div>`;
   host.onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled){const ok=+b.dataset.i===g.ans;$$('.opt',host).forEach((x,i)=>{x.disabled=true;if(i===g.ans)x.classList.add('ok')});if(!ok)b.classList.add('ng');ok?(Snd.ok(),burst()):Snd.ng();done(ok);
     $('.fb',host).innerHTML=`<div class="exp"><span class="verdict ${ok?'ok':'ng'}">${ok?'正解！':'ざんねん'}</span><br>${g.exp}</div><div class="btns"><button class="btn nx">次へ ▶</button></div>`;$('.fb',host).scrollIntoView({behavior:'smooth',block:'nearest'})}
@@ -1374,7 +1435,7 @@ function buildBody(){const tile=(go,b,s,bar)=>`<button class="tile" data-go="${g
 <div id="chtiles">${CHS.map((c,i)=>`<button class="tile chtile" data-go="c${i+1}"><b>${c.chap}　${c.title}</b><small>${c.labs.map(l=>l.tab).join('／')}</small><span class="bar" style="display:block"><i></i></span><small class="pc"></small></button>`).join('')}</div></section>
 ${CHS.map((c,i)=>{const n=i+1;return`<section id="s-c${n}"><h2><span class="no">${c.chap}</span>${c.title}</h2><p class="lead">ラボ → Step3道場 の順に進めよう。</p><div class="grid tiles" data-c="${i}">${c.labs.map(l=>tile(l.id,l.name,l.desc,1)).join('')}${tile('dojo'+n,'Step3道場',`類題 ${c.DQ.length}問（記述${c.DQ.filter(q=>q.w).length}問）`)}${tile('news'+n,'時事',c.chap+'につながるニュース')}</div><h3>Step3の問題 → どのラボで練習するか</h3><div class="card"><table><tr><th>ワークの問題</th><th>内容</th><th>ラボ</th></tr>${c.MAP.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table></div></section>
 ${c.labs.map((l,j)=>`<section id="s-${l.id}"><h2><span class="no">${c.chap} LAB ${j+1}</span>${l.name.replace(/^.\s*/,'')}</h2><p class="lead">${l.lead}</p>${l.html}<h3>要点　タップして確認</h3><div id="kp-${l.id}"></div></section>`).join('')}
-<section id="s-dojo${n}"><h2><span class="no">${c.chap}</span>Step3道場</h2><p class="lead">Step3と同じ型の類題です。まちがえた問題はあとでもう一度出ます。</p><div class="card" id="dojo${n}"></div></section>
+<section id="s-dojo${n}"><h2><span class="no">${c.chap}</span>Step3道場</h2><p class="lead">Step3と同じ型の類題です。まちがえた問題はあとでもう一度出ます。記述はApple Pencil（または指）で書きます。</p><div class="card" id="dojo${n}"></div></section>
 <section id="s-news${n}"><h2><span class="no">${c.chap}</span>時事</h2><p class="lead">模試や入試では、要点とニュースを結びつけて問われます。数字や日付は新聞・ニュースでも確かめておこう。</p><div id="news${n}">${c.NEWS.map(x=>`<div class="card news"><div class="yr">${x[0]}</div><b>${x[1]}</b><p style="margin:4px 0">${x[2]}</p><div class="exp" style="margin-top:6px">📌 <b>要点とのつながり</b><br>${x[3]}</div><div class="btns"><button class="btn ghost" data-go="${x[4]}">関連ラボへ ▶</button></div>${x[5]?`<div class="note">${x[5]}</div>`:''}</div>`).join('')}</div></section>`}).join('')}
 <section id="s-parent"><h2><span class="no">保護者</span>記録と内容の確認</h2><div class="card" id="par"></div></section></main>`)}
 let cur='home';const inited={};
@@ -1394,6 +1455,425 @@ function boot(){buildBody();Gas.init();CHS.forEach((c,i)=>{c.labs.forEach(l=>SEC
  CHS.forEach(c=>c.labs.forEach(l=>renderKP(l.id)));show('home');
  const loop=t=>{fxFrame();const s=SEC[cur];if(s&&s.frame&&inited[cur]){try{s.frame(t)}catch(e){console.error(e)}}requestAnimationFrame(loop)};requestAnimationFrame(loop);
  addEventListener('resize',()=>{const s=SEC[cur];if(s&&inited[cur]){if(s.st){s.st.dirty=true;s.st.od=true}s.show&&s.show()}})}
+/* ===== v2 データ：解説に組みこむギミック（予想 y／なぜ？をつなぐ c／仕分け s） ===== */
+const KX={
+globe:[
+ {t:'s',at:2,n:'緯線か経線か',q:'緯線と経線、どっち？',bins:['緯線（横の線）','経線（縦の線）'],cards:[['赤道',0],['本初子午線',1],['回帰線',0],['180度の線（日付変更線のもと）',1],['北緯38度線',0],['標準時子午線',1],['極圏の線（66.6度）',0]]},
+ {t:'y',at:5,n:'日の出が早いのは',q:'東京と福岡。日の出が早いのはどっち？',o:['東京','福岡','同時'],say:'地球は西から東へ回るので、東にある場所ほど先に朝が来る。'},
+ {t:'c',at:8,n:'真北へ進み続けると',q:'東京から真北へまっすぐ進み続けると、どこを通って帰ってくる？ 順にならべよう。',steps:['東経140度の経線を北へ進む','北極点に着く','反対側の西経40度の経線に乗りかえて南へ','大西洋と南アメリカ大陸を通る','南極点に着く','もとの東経140度を北へ。オーストラリア大陸を通って東京へ'],w:'反対側の経線は180−140で西経40度。通らない大陸はアフリカ大陸、通らない大洋はインド洋。'}],
+map:[
+ {t:'s',at:3,n:'3つの図法',q:'どの図法の特ちょう？',bins:['メルカトル','正距方位','モルワイデ'],cards:[['角が正しい',0],['海図に使われてきた',0],['高緯度ほど面積が大きくなる',0],['中心からの距離と方位が正しい',1],['航空図に使う',1],['外周の円は中心の対蹠点',1],['面積が正しい',2],['分布図に使う',2]]},
+ {t:'y',at:5,n:'グリーンランドの大きさ',q:'メルカトル図法ではグリーンランドがとても大きく見える。実際に広いのは？',o:['オーストラリア大陸（約3.5倍広い）','グリーンランド','ほぼ同じ'],say:'メルカトル図法は高緯度ほど面積が実際より大きく表される。'},
+ {t:'c',at:9,n:'最短コースが北にふくらむ理由',q:'東京→ロンドンの飛行機が北極の近くを通るのはなぜ？ 順にならべよう。',steps:['地球は球体である','2点間の最短コースは大圏航路になる','北半球の都市どうしでは、高緯度側を通るほうが短い','メルカトル図法では、北にふくらんだ曲線に見える'],w:'地球は球体なので最短コースは大圏航路になり、メルカトル図法では高緯度側にふくらんだ曲線になるから。'}],
+time:[
+ {t:'y',at:2,n:'ハワイは何日',q:'日本が1月1日の午前9時。ハワイ（西経150度が標準時）は？',o:['12月31日の午後2時','1月1日の午後4時','1月2日の午前4時'],say:'経度差は135＋150＝285度、時差は19時間。東にある日本のほうが進んでいるので、ハワイは19時間前。'},
+ {t:'s',at:4,n:'経度差は足す？引く？',q:'経度差を出すとき、足し算？ 引き算？',bins:['引き算','足し算'],cards:[['日本（東経135度）とペキン（東経120度）',0],['日本とシドニー（東経150度）',0],['日本とリマ（西経75度）',1],['日本とロサンゼルス（西経120度）',1],['ニューヨーク（西経75度）とロサンゼルス（西経120度）',0],['ペキン（東経120度）とニューヨーク（西経75度）',1]]},
+ {t:'c',at:5,n:'飛行機問題の手順',q:'飛行機の到着時刻を出す手順を、順にならべよう。',steps:['出発時刻に飛行時間を足す（日本時間のまま）','2つの都市の経度差を出す','経度差を15でわって時差を出す','東にあるほうが進んでいることを使い、現地時間に直す'],w:'日本時間のまま到着時刻を出してから、経度差÷15の時差を使って現地時間に直す。'}],
+world:[
+ {t:'y',at:7,n:'日本とドイツ',q:'日本とドイツ。面積が広いのは？',o:['日本（約38万km²）','ドイツ','ほぼ同じ'],say:'ドイツは約36万km²。イタリア・イギリスも日本よりせまい。'},
+ {t:'s',at:8,n:'北半球か南半球か',q:'北半球の国？ 南半球の国？',bins:['北半球','南半球'],cards:[['アルゼンチン',1],['ニュージーランド',1],['南アフリカ共和国',1],['チリ',1],['オーストラリア',1],['エジプト',0],['インド',0],['メキシコ',0],['タイ',0]]},
+ {t:'c',at:10,n:'季節が逆になる理由',q:'南半球の季節が北半球と逆になるのはなぜ？ 順にならべよう。',steps:['地球は地軸をかたむけたまま太陽のまわりを回る','北半球が太陽のほうを向く時期は、北半球が夏','そのとき南半球は太陽と反対を向き、冬','だから南半球の季節は北半球と逆','小麦の収穫は北半球で7月ごろ、南半球で12月ごろ'],w:'アルゼンチンは南半球に位置し、北半球にあるフランスとは季節が逆になるから。'}],
+japan:[
+ {t:'y',at:2,n:'排他的経済水域の順位',q:'日本の国土面積は世界で60位ほど。では領海と排他的経済水域を合わせた広さは世界で何位くらい？',o:['6位','30位','60位'],say:'離島が多いので、国土のわりに排他的経済水域がとても広い。'},
+ {t:'c',at:6,n:'沖ノ鳥島を守る理由',q:'日本が多くの費用をかけて沖ノ鳥島を守るのはなぜ？ 順にならべよう。',steps:['沖ノ鳥島は、満潮時にわずかに海面に残る小さな島','波の侵食で水没するおそれがある','島でなくなると、まわりの広い排他的経済水域を失う','水産資源や鉱産資源を利用する権利がなくなる','だから護岸工事をして守っている'],w:'島が波の侵食で水没すると、島のまわりの広い排他的経済水域を失い、水産資源や鉱産資源を利用する権利がなくなってしまうから。'},
+ {t:'s',at:8,n:'外国の船にできること',q:'外国の船や飛行機は、日本の許可なしにできる？ できない？',bins:['できる','できない'],cards:[['排他的経済水域を航行する',0],['排他的経済水域で魚をとる',1],['排他的経済水域の海底の資源をほる',1],['排他的経済水域の上空を飛ぶ',0],['領空を自由に飛ぶ',1]]}],
+pref:[
+ {t:'s',at:1,n:'県名と県庁所在地',q:'県名と県庁所在地の名前は、同じ？ ちがう？',bins:['同じ','ちがう'],cards:[['岩手県',1],['宮城県',1],['福島県',0],['茨城県',1],['千葉県',0],['石川県',1],['静岡県',0],['三重県',1],['兵庫県',1],['広島県',0],['愛媛県',1],['福岡県',0]]},
+ {t:'y',at:6,n:'東北の内陸県',q:'海に面していない内陸県は全国に8つ。東北地方にはいくつある？',o:['0（1つもない）','1つ','2つ'],say:'内陸県があるのは関東・中部・近畿だけ。'},
+ {t:'s',at:6,n:'内陸県を地方に分ける',q:'この内陸県は何地方？',bins:['関東','中部','近畿'],cards:[['栃木県',0],['群馬県',0],['埼玉県',0],['山梨県',1],['長野県',1],['岐阜県',1],['滋賀県',2],['奈良県',2]]}],
+life:[
+ {t:'s',at:3,n:'気候帯に分ける',q:'どの気候帯？',bins:['熱帯','乾燥帯','温帯','寒帯'],cards:[['熱帯雨林気候',0],['サバナ気候',0],['砂漠気候',1],['ステップ気候',1],['地中海性気候',2],['西岸海洋性気候',2],['温暖湿潤気候',2],['ツンドラ気候',3],['氷雪気候',3]]},
+ {t:'y',at:5,n:'シベリアの高床',q:'シベリアなど冷帯の建物が高床になっているのはなぜ？',o:['建物の熱で永久凍土がとけ、建物がかたむくのを防ぐため','洪水をさけるため','風通しをよくしてすずしくするため'],say:'熱帯の高床は湿気や暑さを防ぐため。同じ高床でも理由がちがう。'},
+ {t:'s',at:9,n:'宗教を見分ける',q:'どの宗教？',bins:['仏教','キリスト教','イスラム教','ヒンドゥー教'],cards:[['聖典はコーラン',2],['聖地メッカに向かって礼拝',2],['ラマダンの断食',2],['豚肉を食べない',2],['牛を食べない',3],['インドの約8割が信仰',3],['タイで広く信仰',0],['フィリピンで広く信仰',1],['カトリックとプロテスタント',1]]},
+ {t:'c',at:11,n:'雨温図の3ステップ',q:'雨温図を読む順番をならべよう。',steps:['気温の線が山か谷かを見る（谷なら南半球）','いちばん寒い月の気温を見る（18℃以上なら熱帯）','雨の多い季節を見る（夏に少なければ地中海性、年中少なければ乾燥帯）','気候帯を決めて、都市をしぼる'],w:'気温の線の形で半球を決め、いちばん寒い月の気温と雨の季節から気候帯を決める。'}],
+asia:[
+ {t:'c',at:3,n:'中国の農業の変化',q:'中国の農業はどう変わった？ 順にならべよう。',steps:['人民公社による集団農業','働いても収入が変わらず、生産意欲が下がる','生産責任制を導入する','生産が増え、豊かな農家（万元戸）もあらわれる','農村の中でも貧富の差が広がる'],w:'人民公社の集団農業では生産意欲が下がったため、生産責任制を導入して生産を増やした。'},
+ {t:'c',at:4,n:'経済特区と格差',q:'中国の経済格差はどうして生まれた？ 順にならべよう。',steps:['南部の沿海部に経済特区を設ける','税金などを優遇して外国企業を誘致する','工業化が進み「世界の工場」とよばれる','沿海部は豊かになるが、内陸部は開発がおくれる','沿海部と内陸部の経済格差が大きくなる'],w:'経済特区などが設けられて工業化が進んだ沿海部と、開発がおくれた内陸部との間で、経済格差が大きくなっていること。'},
+ {t:'s',at:13,n:'東南アジアの国',q:'どの国のこと？',bins:['タイ','マレーシア','フィリピン','インドネシア'],cards:[['仏教国',0],['米の輸出がさかん',0],['チャオプラヤ川',0],['天然ゴムから油やしへ',1],['ルックイースト政策',1],['キリスト教徒が多い',2],['ミンダナオ島のバナナ',2],['イスラム教徒が世界最多',3],['首都はジャカルタ',3]]},
+ {t:'y',at:22,n:'インドのICT産業',q:'インドでICT産業が急成長した理由の1つは、アメリカとの何？',o:['時差（昼と夜がほぼ逆）','距離の近さ','同じ通貨'],say:'アメリカが夜のあいだにインドで仕事を引きつげる。英語が準公用語で教育水準が高いことも理由。'},
+ {t:'c',at:25,n:'産油国が観光に力を入れる理由',q:'産油国が商業や観光に力を入れるのはなぜ？ 順にならべよう。',steps:['石油は限りある資源で、採れる年数に限りがある','石油の価格は大きく変動する','石油の輸出だけにたよると、将来の収入が不安定','商業や観光など、石油にたよらない経済をめざす'],w:'石油（原油）は採れる年数に限りがあり、価格の変動も大きいため、石油の輸出だけにたよらない経済にする必要があるから。'}],
+euaf:[
+ {t:'y',at:2,n:'ロンドンと札幌',q:'ロンドン（北緯51度）は札幌（北緯43度）よりずっと北にある。冬の平均気温が高いのは？',o:['ロンドン','札幌','ほぼ同じ'],say:'理由を下の「なぜ？」で組み立てよう。'},
+ {t:'c',at:2,n:'西ヨーロッパが温暖な理由',q:'西ヨーロッパが高緯度のわりに温暖なのはなぜ？ 順にならべよう。',steps:['大西洋を暖流の北大西洋海流が流れる','その上の空気があたためられる','偏西風があたたかい空気を大陸へ運ぶ','高緯度のわりに冬も温暖な西岸海洋性気候になる'],w:'暖流の北大西洋海流の上を吹く偏西風が、あたたかい空気を運んでくるから。'},
+ {t:'s',at:3,n:'ヨーロッパの民族',q:'どの民族？',bins:['ゲルマン','ラテン','スラブ'],cards:[['ドイツ',0],['イギリス',0],['スウェーデン',0],['プロテスタントが多い',0],['フランス',1],['イタリア',1],['スペイン',1],['カトリックが多い',1],['ロシア',2],['正教会が多い',2]]},
+ {t:'s',at:10,n:'3つの人の移動',q:'だれの移動？',bins:['観光客','外国人労働者','難民'],cards:[['夏のバカンスに地中海沿岸へ',0],['北から南へ',0],['賃金の高い西ヨーロッパの工業国へ',1],['EUの東部や南部から',1],['紛争からのがれてEUへ',2],['西アジアやアフリカから',2]]},
+ {t:'c',at:21,n:'モノカルチャー経済',q:'アフリカの国々の経済が不安定なのはなぜ？ 順にならべよう。',steps:['植民地時代にプランテーションや鉱山が開かれる','独立後も、特定の農産物や鉱産資源の輸出にたよる','天候や国際価格によって収入が大きく変わる','国の経済が不安定になる'],w:'特定の農産物や鉱産資源の輸出にたよっている経済。'},
+ {t:'c',at:23,n:'アフリカの飢餓',q:'アフリカで飢餓がおこりやすいのはなぜ？ 順にならべよう。',steps:['人口増加率が高く、人口が急増している','穀物の生産量は少なく、あまり増えていない','1人あたりの食料が足りなくなる','飢餓がおこる'],w:'人口増加率が高く人口が急増しているのに、穀物の生産量が少ないから。'}],
+amoc:[
+ {t:'y',at:4,n:'西経100度の境',q:'アメリカの農業は西経100度を境に、東が畑作、西が放牧に変わる。境になっているのは？',o:['年降水量500mm（西は雨が少ない）','気温（西は寒い）','土の色'],say:'雨の量に合わせて作物を変える＝適地適作。'},
+ {t:'s',at:4,n:'アメリカの農業',q:'西経100度より東？ 西？',bins:['東（雨が多い）','西（雨が少ない）'],cards:[['五大湖の南のとうもろこし',0],['南部の綿花',0],['五大湖周辺の酪農',0],['肉牛の放牧',1],['年降水量500mm未満',1]]},
+ {t:'c',at:15,n:'バイオ燃料と森林',q:'ブラジルでバイオ燃料が環境問題につながるのはなぜ？ 順にならべよう。',steps:['さとうきびからバイオエタノールをつくる','石油に代わる燃料として生産を増やす','原料のさとうきび畑を広げる必要がある','熱帯林を伐採して畑にする','森林が減少する'],w:'原料となるさとうきびの畑を広げるために、熱帯林が伐採されて減少していること。'},
+ {t:'c',at:16,n:'フレックス車が増えた理由',q:'バイオエタノールが「環境にやさしい」と考えられているのはなぜ？ 順にならべよう。',steps:['原料のさとうきびは、成長するときに二酸化炭素を吸収する','燃やして出る二酸化炭素は、もともと吸収した分','大気中の二酸化炭素は増えないと考えられる','そのうえガソリンより価格が安い','バイオエタノールで走る車が増えた'],w:'バイオエタノールはガソリンより価格が安く、原料のさとうきびが成長するときに二酸化炭素を吸収するので、燃やしても大気中の二酸化炭素を増やさないと考えられているから。'},
+ {t:'c',at:20,n:'白豪主義から多文化社会へ',q:'オーストラリアの社会はどう変わった？ 順にならべよう。',steps:['イギリスの植民地になる','白人以外の移住を制限する（白豪主義）','1970年代に白豪主義を廃止する','アジアなどからの移民が増える','多文化社会になり、貿易相手もアジア中心に'],w:'白豪主義を廃止したあとアジアなどからの移民が増え、多文化社会になった。'},
+ {t:'s',at:22,n:'オーストラリアの資源',q:'どこでとれる？',bins:['東部','西部','北部'],cards:[['石炭',0],['鉄鉱石',1],['ピルバラ地区',1],['ボーキサイト',2]]}],
+chizu:[
+ {t:'s',at:2,n:'縮尺を見分ける',q:'どちらの縮尺？',bins:['2万5千分の1','5万分の1'],cards:[['主曲線が10mごと',0],['計曲線が50mごと',0],['主曲線が20mごと',1],['計曲線が100mごと',1],['地図上の4cmが実際の1km',0],['地図上の2cmが実際の1km',1]]},
+ {t:'s',at:4,n:'扇状地と三角州',q:'扇状地？ 三角州？',bins:['扇状地','三角州'],cards:[['川が山地から平地に出るところ',0],['河口付近',1],['つぶの大きい土砂',0],['水はけがよい',0],['果樹園に利用',0],['水田に利用',1],['広島市の中心部',1],['甲府盆地',0]]},
+ {t:'y',at:5,n:'扇状地のまん中',q:'扇状地のまん中（扇央）は、水田ではなく果樹園に使われてきた。なぜ？',o:['水はけがよすぎて、水がたまらないから','土がやせているから','日当たりが悪いから'],say:'理由を下の「なぜ？」で組み立てよう。'},
+ {t:'c',at:5,n:'扇状地が水田に向かない理由',q:'扇状地が水田に適さないのはなぜ？ 順にならべよう。',steps:['川が山地から平地に出る','流れがゆるやかになり、つぶの大きい土砂が積もる','水が地下にしみこみやすい（水はけがよい）','水田には向かない','果樹園に利用する'],w:'つぶの大きい土砂が積もってできており、水はけがよく、水が地下にしみこんでしまうから。'}],
+shizen:[
+ {t:'c',at:3,n:'日本の川の特色',q:'日本の川で洪水がおきやすいのはなぜ？ 順にならべよう。',steps:['国土の4分の3が山地と丘陵地','山から海までの距離が短い','川は短く、流れが急','雨が降ると一気に流れ、水量の変化が大きい','洪水がおきやすい'],w:'日本の川は短く流れが急で、季節による水量の変化が大きいから。'},
+ {t:'s',at:5,n:'暖流と寒流',q:'暖流？ 寒流？',bins:['暖流','寒流'],cards:[['黒潮',0],['日本海流',0],['対馬海流',0],['親潮',1],['千島海流',1],['リマン海流',1]]},
+ {t:'y',at:6,n:'雪のもと',q:'冬の季節風は、大陸を出るときは乾いている。どこで水分をふくむ？',o:['日本海の上（暖流の対馬海流が流れる）','太平洋の上','シベリアの森林'],say:'理由を下の「なぜ？」で組み立てよう。'},
+ {t:'c',at:6,n:'日本海側に雪が多い理由',q:'冬、日本海側に雪が多いのはなぜ？ 順にならべよう。',steps:['冬、大陸から北西の季節風が吹く','日本海の上で水蒸気をふくむ','山地にぶつかって上昇し、雲になる','日本海側に大雪が降る','山をこえた風は乾き、太平洋側は晴れる'],w:'北西の季節風が日本海の上で水蒸気をふくみ、山地にぶつかって雪を降らせるから。'},
+ {t:'s',at:7,n:'日本の気候',q:'どの気候？',bins:['日本海側','太平洋側','内陸性','瀬戸内'],cards:[['新潟',0],['冬の降水量が多い',0],['静岡',1],['夏から秋に雨が多い',1],['松本',2],['少雨で冬の寒さがきびしい',2],['岡山',3],['少雨で冬も温暖',3]]}],
+jinko:[
+ {t:'s',at:0,n:'自然増加と社会増加',q:'自然増加（減少）？ 社会増加（減少）？',bins:['自然増加・減少','社会増加・減少'],cards:[['出生数',0],['死亡数',0],['転入する人',1],['転出する人',1],['進学や就職で都市へ出る',1]]},
+ {t:'y',at:1,n:'人口ピラミッド',q:'子どもが少なく高齢者が多い国の人口ピラミッドは、どの形？',o:['つぼ型','富士山型','つりがね型'],say:'富士山型（多産多死）→つりがね型→つぼ型（少子高齢化）の順に変わる。'},
+ {t:'c',at:4,n:'ドーナツ化と都心回帰',q:'大都市の人口はどう動いた？ 順にならべよう。',steps:['都市に人口が集中する（過密）','地価が上がり、住宅が不足する','郊外にニュータウンができ、都心の人口が減る（ドーナツ化現象）','地価の下落や再開発が進む','人口が都心にもどってくる（都心回帰）'],w:'ドーナツ化現象によって郊外へ移っていた人口が、地価の下落や再開発によって、ふたたび都心にもどってくる現象。'},
+ {t:'s',at:5,n:'過密と過疎',q:'過密の問題？ 過疎の問題？',bins:['過密','過疎'],cards:[['交通渋滞',0],['住宅不足',0],['地価の高騰',0],['学校や病院の閉鎖',1],['交通機関の廃止',1],['限界集落',1],['町おこし',1]]},
+ {t:'c',at:10,n:'人口が減り続ける県',q:'ある県の人口が減り続けるのはなぜ？ 順にならべよう。',steps:['若い人が進学や就職で県外へ転出する','子どもを産む世代が減る','出生数が減る','高齢化が進み、死亡数が出生数を上回る','人口が減り続ける'],w:'出生数より死亡数が多いうえに、県内に転入する人より県外へ転出する人が多いから。'}],
+sangyo:[
+ {t:'s',at:3,n:'発電所の場所',q:'どの発電所？',bins:['水力','火力','原子力'],cards:[['山間部',0],['ダム',0],['大都市に近い沿岸部',1],['燃料を船で輸入しやすい',1],['若狭湾',2],['福島県の海岸',2]]},
+ {t:'s',at:6,n:'工業地帯を見分ける',q:'どの工業地帯・地域？',bins:['中京','阪神','京葉','京浜'],cards:[['機械が約7割',0],['出荷額が日本一',0],['金属の割合が高い',1],['化学の割合が高い',2],['石油化学コンビナート',2],['印刷業がさかん',3]]},
+ {t:'c',at:7,n:'産業の空洞化',q:'産業の空洞化はどうしておきた？ 順にならべよう。',steps:['日本の輸出が増え、貿易摩擦がおこる','相手国で現地生産を始める','円高や賃金の上昇で、アジアにも工場を移す','国内の工場が減る','国内の産業がおとろえる（産業の空洞化）'],w:'企業が工場を海外に移したことで、国内の産業がおとろえること。'},
+ {t:'s',at:9,n:'栽培の工夫',q:'どの農業？',bins:['促成栽培','抑制栽培','近郊農業'],cards:[['宮崎平野・高知平野',0],['冬でも温暖な気候を利用',0],['出荷を早める',0],['野辺山原のレタス',1],['夏でもすずしい気候を利用',1],['出荷をおくらせる',1],['大都市の近く',2],['新鮮なうちに出荷',2]]},
+ {t:'c',at:10,n:'とる漁業から育てる漁業へ',q:'日本の漁業はどう変わった？ 順にならべよう。',steps:['各国が200海里の排他的経済水域を設定する','外国の沿岸で自由に漁ができなくなる','遠洋漁業がおとろえる','養殖業や栽培漁業に力を入れる（育てる漁業）'],w:'排他的経済水域の設定で遠洋漁業がおとろえ、養殖業や栽培漁業に力を入れるようになった。'},
+ {t:'y',at:12,n:'ICを運ぶ',q:'IC（集積回路）を海外へ運ぶなら？',o:['航空機','船','鉄道'],say:'軽くて小さく高価なものは、運賃が高くても航空機で運べる。'},
+ {t:'s',at:12,n:'船か航空機か',q:'船で運ぶ？ 航空機で運ぶ？',bins:['船','航空機'],cards:[['原油',0],['鉄鉱石',0],['石炭',0],['自動車',0],['集積回路（IC）',1],['医薬品',1],['半導体等製造装置',1],['科学光学機器',1]]},
+ {t:'c',at:15,n:'宮崎のきゅうり',q:'宮崎県が冬にきゅうりを出荷できるのはなぜ？ 順にならべよう。',steps:['宮崎県は冬でも温暖','ビニールハウスの暖房費が少なくてすむ','ほかの産地が出荷しにくい冬から春に出荷できる','出荷量が少なく、価格が高い時期に売れる'],w:'宮崎県は冬でも福島県より気温が高く、ビニールハウスの暖房費をおさえて栽培できるから。'}],
+west:[
+ {t:'y',at:1,n:'カルデラの中',q:'阿蘇山の巨大なカルデラの中は、どうなっている？',o:['町や田畑があり、人がくらしている','危険なので人は入れない','大きな湖になっている'],say:'カルデラ＝噴火でできた大きなくぼ地。阿蘇では中に鉄道も通る。'},
+ {t:'s',at:3,n:'九州の農業',q:'どこの農業？',bins:['筑紫平野','シラス台地','宮崎平野'],cards:[['九州一の稲作地帯',0],['クリーク',0],['さつまいも・茶',1],['豚・肉牛・鶏の畜産',1],['火山灰が積もった台地',1],['野菜の促成栽培',2],['ビニールハウスのピーマン',2]]},
+ {t:'c',at:3,n:'シラス台地の農業',q:'シラス台地で畑作や畜産がさかんなのはなぜ？ 順にならべよう。',steps:['火山灰が積もってシラス台地ができる','水もちが悪く、稲作に向かない','さつまいもや茶などの畑作を行う','畜産（豚・肉牛・鶏）もさかんになる'],w:'シラス台地は水もちが悪く稲作に向かないため、畑作や畜産がさかんになった。'},
+ {t:'c',at:4,n:'北九州の変化',q:'北九州はどう変わった？ 順にならべよう。',steps:['1901年、八幡製鉄所がつくられ鉄鋼業が発展','1960年代、エネルギー源が石炭から石油へ（エネルギー革命）','北九州工業地域の地位が下がる','公害を乗りこえ、環境を守る取り組みを進める','リサイクル工場を集めたエコタウンへ'],w:'不要になった製品などを回収してリサイクルし、資源として再利用するとともに、太陽光や風力などの再生可能エネルギーによる発電を進めている。'},
+ {t:'s',at:10,n:'中国・四国の3地域',q:'どの地域？',bins:['山陰','瀬戸内','南四国'],cards:[['冬に雪が多い',0],['鳥取砂丘',0],['1年を通して雨が少ない',1],['ため池',1],['みかん・かきの養殖',1],['夏に雨が多い',2],['高知平野の促成栽培',2]]},
+ {t:'c',at:13,n:'讃岐平野のため池',q:'讃岐平野にため池が多いのはなぜ？ 順にならべよう。',steps:['中国山地と四国山地が季節風をさえぎる','瀬戸内は1年を通して雨が少ない','讃岐平野は水不足になりやすい','ため池をつくり、香川用水を引く'],w:'中国山地と四国山地に季節風がさえぎられ、1年を通して雨が少なく、水不足になりやすいから。'},
+ {t:'s',at:14,n:'3つの連絡橋',q:'どのルート？',bins:['児島・坂出','神戸・鳴門','尾道・今治'],cards:[['瀬戸大橋',0],['岡山県と香川県を結ぶ',0],['明石海峡大橋',1],['大鳴門橋',1],['兵庫県と徳島県を結ぶ',1],['しまなみ海道',2],['広島県と愛媛県を結ぶ',2]]},
+ {t:'c',at:14,n:'連絡橋の良い面と課題',q:'連絡橋ができて四国の生活はどう変わった？ 順にならべよう。',steps:['本州四国連絡橋が開通する','本州への移動時間が短くなる','通勤・通学・買い物・観光がしやすくなる','買い物客が本州の大都市へ流れる','地元の商店街の客やフェリーの便が減る'],w:'本州への移動時間が短くなり便利になった一方で、買い物客が本州の大都市に流れて地元の商店街の客が減った。'},
+ {t:'y',at:24,n:'京都の景観',q:'京都市では、店の看板の色や建物の高さが規制されている。なぜ？',o:['歴史的景観を守るため','電気を節約するため','地震に備えるため'],say:'古都の町なみを守るために、条例で高さやデザインを決めている。'}],
+mid:[
+ {t:'s',at:1,n:'中部地方の3地域',q:'どの地域？',bins:['東海','中央高地','北陸'],cards:[['中京工業地帯',0],['電照ぎく',0],['牧ノ原の茶',0],['高原野菜',1],['精密機械',1],['ぶどう・もも',1],['米の単作',2],['伝統産業・地場産業',2],['豪雪地帯',2]]},
+ {t:'c',at:2,n:'電照ぎく',q:'電照ぎくは、どうやって出荷時期をずらす？ 順にならべよう。',steps:['きくは、日照時間が短くなると花がさく','夜に電灯で照らして、日が長い状態をつくる','花がさく時期をおくらせる','需要の多い秋から冬に出荷する'],w:'夜に電灯で照らして開花をおくらせ、需要の多い時期に出荷する。'},
+ {t:'y',at:4,n:'夏のレタス',q:'夏のレタスを長野県の高原でつくるのはなぜ？',o:['夏でもすずしく、ほかの産地が出荷しにくい時期に出せるから','雨がとても多いから','平地より日が長いから'],say:'出荷をおくらせる＝抑制栽培。促成栽培の反対。'},
+ {t:'c',at:5,n:'北陸の地場産業',q:'北陸で伝統産業や地場産業が発達したのはなぜ？ 順にならべよう。',steps:['冬は北西の季節風で雪が多い','冬は農作業ができない（米の単作）','農家の副業として工芸品をつくる','伝統産業や地場産業に発展する'],w:'冬は雪が多く農作業ができないため、農家の副業として工芸品などをつくる産業が発達したから。'},
+ {t:'y',at:14,n:'からっ風',q:'関東の冬に吹く北西の季節風「からっ風」は、なぜ乾いている？',o:['日本海側の山地で雪を降らせ、水分を失ってから吹きおりるから','太平洋から吹いてくるから','気温が高いから'],say:'日本海側の雪と関東の乾いた晴天は、同じ季節風の表と裏。'},
+ {t:'s',at:18,n:'関東の工業',q:'どの工業地帯・地域？',bins:['京浜','北関東','京葉'],cards:[['印刷業がさかん',0],['東京・川崎・横浜',0],['高速道路ぞいの工業団地',1],['機械と食料品',1],['石油化学コンビナート',2],['化学の割合が高い',2]]},
+ {t:'s',at:22,n:'昼夜間人口比率',q:'昼夜間人口比率は100をこえる？ 100より低い？',bins:['100をこえる','100より低い'],cards:[['東京都',0],['大阪府',0],['京都府',0],['埼玉県',1],['千葉県',1],['奈良県',1]]}],
+north:[
+ {t:'y',at:2,n:'やませの向き',q:'夏なのに東北の太平洋側で気温が上がらないことがある。原因の風はどの方角から吹く？',o:['北東','南東','北西'],say:'理由を下の「なぜ？」で組み立てよう。'},
+ {t:'c',at:2,n:'やませと冷害',q:'やませで冷害がおこるのはなぜ？ 順にならべよう。',steps:['夏、北東から冷たく湿った風（やませ）が吹く','太平洋側で霧や雲が出て、日照不足と低温になる','稲が十分に実らない（冷害）','寒さに強い品種の開発などで対策する'],w:'夏に北東から吹く冷たく湿ったやませによって、日照不足と低温になり、稲が実らなくなるから。'},
+ {t:'s',at:3,n:'東北の県',q:'どの県？',bins:['青森','秋田','山形','福島'],cards:[['りんご',0],['津軽平野',0],['ねぶた祭',0],['八郎潟の干拓',1],['竿燈まつり',1],['さくらんぼ',2],['天童将棋駒',2],['もも',3],['会津塗',3]]},
+ {t:'c',at:4,n:'三陸沖が好漁場の理由',q:'三陸沖が好漁場なのはなぜ？ 順にならべよう。',steps:['寒流の親潮と暖流の黒潮がぶつかる（潮目）','プランクトンが豊富になる','それを食べる魚が集まる','三陸沖は世界有数の好漁場になる'],w:'寒流と暖流がぶつかる潮目があり、プランクトンが豊富で魚が集まるから。'},
+ {t:'c',at:10,n:'IC工場の立地',q:'IC工場が高速道路や空港の近くにあるのはなぜ？ 順にならべよう。',steps:['ICは小型・軽量で単価が高い','輸送費がかかっても採算がとれる','トラックや航空機で運べる','高速道路沿いや空港の近くに工場を建てる'],w:'ICは小型・軽量で単価が高いので、トラックや航空機で輸送しても採算がとれるから。'},
+ {t:'s',at:15,n:'北海道の3つの農業地域',q:'どこの農業？',bins:['十勝平野','根釧台地','石狩平野'],cards:[['畑作',0],['輪作',0],['じゃがいも・てんさい',0],['酪農',1],['稲作',2],['客土',2],['泥炭地を改良',2]]},
+ {t:'c',at:15,n:'石狩平野の客土',q:'石狩平野はどうやって稲作地帯になった？ 順にならべよう。',steps:['石狩平野は泥炭地で、農業に向かなかった','ほかの土地から土を運び入れる（客土）','排水も整える','日本有数の稲作地帯になる'],w:'泥炭地を客土で改良して、稲作ができるようにした。'},
+ {t:'c',at:18,n:'夏の濃霧',q:'北海道の太平洋側で夏に濃霧が出るのはなぜ？ 順にならべよう。',steps:['夏、南東から湿った季節風が吹く','寒流の親潮の上を通る','空気が冷やされて霧になる','太平洋側で濃霧が発生する'],w:'夏の湿った季節風が、寒流の親潮の上を通るときに冷やされるから。'},
+ {t:'c',at:20,n:'生乳の用途',q:'北海道の生乳に加工用が多いのはなぜ？ 順にならべよう。',steps:['北海道は東京などの大消費地から遠い','飲用の牛乳はいたみやすく、出荷に不利','保存のきくバターやチーズに加工する','加工用の割合が高くなる'],w:'北海道は東京などの大消費地から遠く、いたみやすい飲用の牛乳として出荷するには不利なので、保存のきく乳製品に加工するから。'}],
+data:[
+ {t:'s',at:1,n:'文の正誤',q:'この文は正しい？ 誤り？',bins:['正しい','誤り'],cards:[['ねぶた祭は秋田県の祭り',1],['根釧台地は酪農がさかん',0],['十勝平野は稲作が中心',1],['雲仙岳で火砕流がおきた',0],['電照ぎくは渥美半島でさかん',0],['日本の人口の約3分の1が関東地方',0],['鉄鋼業は福山や倉敷でさかん',0]]},
+ {t:'s',at:2,n:'地方別の帯グラフ',q:'何のグラフ？',bins:['工業製品出荷額','年間商品販売額','農業生産額'],cards:[['中部地方が1位',0],['関東地方が約半分',1],['北海道・東北・九州が大きい',2]]},
+ {t:'y',at:6,n:'政令指定都市',q:'政令指定都市の説明として正しいのは？',o:['人口50万人以上で、県とほぼ同じ権限をもつ市','すべて人口100万人以上の市','どの都道府県にも1つずつある市'],say:'「すべて」「必ず」と書いてある選択肢は、まずうたがう。'}]
+};
+
+/* ===== ふせんを全部めくると出る写真（Wikipedia の記事の代表画像を表示） ===== */
+/* [要点の中のことば, Wikipediaの記事名, 写真の説明] */
+const PHOTO=[
+['白夜','白夜','夏、真夜中でも太陽が沈まない'],
+['明石市','明石市立天文科学館','東経135度の子午線の上に建つ天文科学館（兵庫県明石市）'],
+['沖ノ鳥島','沖ノ鳥島','護岸工事で守られている沖ノ鳥島'],
+['南鳥島','南鳥島','日本の東の端、南鳥島'],
+['与那国島','与那国島','日本の西の端、与那国島'],
+['択捉島','択捉島','日本の北の端、択捉島'],
+['竹島','竹島','島根県の竹島'],
+['尖閣諸島','尖閣諸島','沖縄県の尖閣諸島'],
+['能登半島','能登半島','石川県の能登半島'],
+['熱帯雨林気候','熱帯雨林','1年中高温多雨の熱帯雨林'],
+['サバナ気候','サバナ (地理)','雨季と乾季があるサバナ'],
+['ツンドラ気候','ツンドラ','夏だけ雪がとけるツンドラ'],
+['モンゴルのゲル','ゲル (家屋)','モンゴルの遊牧民のテント、ゲル'],
+['イグルー','イグルー','雪や氷でつくるイグルー'],
+['日干しれんが','日干し煉瓦','乾燥帯の日干しれんがの家'],
+['サリー','サリー (民族衣装)','インドのサリー'],
+['チマ・チョゴリ','チマチョゴリ','朝鮮半島のチマ・チョゴリ'],
+['メッカ','マスジド・ハラーム','イスラム教の聖地メッカ'],
+['エルサレム','エルサレム','3つの宗教の聖地エルサレム'],
+['経済特区','深圳市','経済特区シェンチェン（深圳）'],
+['棚田','棚田','山の斜面を利用した棚田'],
+['マングローブ','マングローブ','熱帯の海岸に育つマングローブ'],
+['油やし','アブラヤシ','パーム油をとる油やし'],
+['ベンガルール','ベンガルール','インドのICT産業の中心、ベンガルール'],
+['カナート','カナート','乾燥帯の地下水路カナート'],
+['フィヨルド','フィヨルド','氷河がけずった入り江、フィヨルド'],
+['ライン川','ライン川','国際河川のライン川'],
+['アルプス山脈','アルプス山脈','ヨーロッパ南部のアルプス山脈'],
+['ポルダー','ポルダー','オランダの干拓地ポルダー'],
+['ユーロポート','ロッテルダム港','EU最大の貿易港、ロッテルダムのユーロポート'],
+['バチカン市国','バチカン','世界でいちばん小さい国、バチカン市国'],
+['タイガ','タイガ','冷帯の針葉樹林タイガ'],
+['ウラル山脈','ウラル山脈','ヨーロッパとアジアの境、ウラル山脈'],
+['サハラ砂漠','サハラ砂漠','アフリカ北部のサハラ砂漠'],
+['サヘル','サヘル','砂漠化が進むサヘル'],
+['ナイル川','ナイル川','世界最長のナイル川'],
+['カカオ','カカオ','チョコレートの原料カカオ'],
+['スエズ運河','スエズ運河','地中海と紅海を結ぶスエズ運河'],
+['ロッキー山脈','ロッキー山脈','北アメリカ西部のロッキー山脈'],
+['フィードロット','フィードロット','肉牛を太らせるフィードロット'],
+['シリコンバレー','シリコンバレー','先端技術産業が集まるシリコンバレー'],
+['セルバ','アマゾン熱帯雨林','アマゾン川流域の熱帯雨林セルバ'],
+['パンパ','パンパ','ラプラタ川流域の草原パンパ'],
+['アンデス山脈','アンデス山脈','南アメリカ西部のアンデス山脈'],
+['ラパス','ラパス','世界一標高の高い首都ラパス'],
+['露天掘り','露天掘り','地表から直接ほる露天掘り'],
+['ツバル','ツバル','海面上昇で水没の危機にあるツバル'],
+['扇状地','扇状地','山地から平地に出るところにできる扇状地'],
+['河岸段丘','河岸段丘','川ぞいの階段状の地形、河岸段丘'],
+['三角州','三角州','河口にできる三角州'],
+['リアス海岸','リアス海岸','出入りの激しいリアス海岸'],
+['日本アルプス','飛騨山脈','日本アルプスの1つ、飛驒山脈'],
+['信濃川','信濃川','日本でいちばん長い信濃川'],
+['ハザードマップ','ハザードマップ','災害の被害を予測したハザードマップ'],
+['ニュータウン','多摩ニュータウン','郊外につくられたニュータウン（写真は東京の多摩ニュータウン）'],
+['成田国際空港','成田国際空港','日本最大の貿易港、成田国際空港'],
+['阿蘇山','阿蘇山','世界最大級のカルデラをもつ阿蘇山'],
+['シラス台地','シラス台地','火山灰が積もったシラス台地'],
+['八幡製鉄所','官営八幡製鐵所','1901年に操業を始めた八幡製鉄所'],
+['雲仙岳','雲仙岳','1991年に火砕流がおきた雲仙岳'],
+['桜島','桜島','鹿児島湾の桜島'],
+['琉球王国','首里城','琉球王国の中心だった首里城'],
+['鳥取砂丘','鳥取砂丘','鳥取砂丘'],
+['水島地区','水島臨海工業地帯','倉敷市の水島地区のコンビナート'],
+['ため池','満濃池','讃岐平野のため池（満濃池）'],
+['瀬戸大橋','瀬戸大橋','児島・坂出ルートの瀬戸大橋'],
+['明石海峡大橋','明石海峡大橋','神戸・鳴門ルートの明石海峡大橋'],
+['琵琶湖','琵琶湖','日本最大の湖、琵琶湖'],
+['真珠','英虞湾','真珠の養殖がさかんな英虞湾'],
+['紀伊山地','紀伊山地','けわしい紀伊山地'],
+['輪中','輪中','堤防で囲まれた輪中'],
+['電照ぎく','電照菊','夜に電灯で照らす電照ぎく'],
+['野辺山原','野辺山高原','高原野菜をつくる野辺山原'],
+['輪島塗','輪島塗','北陸の伝統産業、輪島塗'],
+['関東ローム','関東ローム','火山灰が積もった赤土、関東ローム'],
+['嬬恋村','嬬恋村','キャベツ畑が広がる嬬恋村'],
+['京葉工業地域','京葉工業地域','石油化学コンビナートがならぶ京葉工業地域'],
+['三陸海岸','三陸海岸','リアス海岸の三陸海岸'],
+['八郎潟','八郎潟','干拓でできた大潟村'],
+['南部鉄器','南部鉄器','岩手県の南部鉄器'],
+['ねぶた','青森ねぶた','青森ねぶた祭'],
+['屯田兵','屯田兵','北海道を開拓した屯田兵'],
+['流氷','流氷','オホーツク海の流氷'],
+['十勝平野','十勝平野','畑作がさかんな十勝平野'],
+['知床','知床','世界自然遺産の知床']
+];
+
+/* ===== 漢字で書く [ラボ, よみ, 漢字, 手がかり] ===== */
+const KJ=[
+['globe','けいせん','経線','北極と南極を結ぶ線'],['globe','いせん','緯線','赤道に平行な線'],['globe','ほんしょしごせん','本初子午線','ロンドンを通る0度の線'],['globe','せきどう','赤道','緯度0度の線'],['globe','びゃくや','白夜','夏に太陽が沈まない現象'],
+['map','せいきょほういずほう','正距方位図法','中心からの距離と方位が正しい'],['map','たいけんこうろ','大圏航路','2点間の最短コース'],
+['time','ひづけへんこうせん','日付変更線','ほぼ180度の経線にそう線'],['time','ひょうじゅんじ','標準時','国や地域で決めた共通の時刻'],['time','へんせいふう','偏西風','中緯度で西から東へ吹く風'],
+['world','ないりくこく','内陸国','海に面していない国'],['world','たいせいよう','大西洋','三大洋の1つ'],
+['japan','はいたてきけいざいすいいき','排他的経済水域','海岸線から200海里まで'],['japan','えとろふとう','択捉島','日本の北の端'],['japan','よなぐにじま','与那国島','日本の西の端'],['japan','せんかくしょとう','尖閣諸島','沖縄県。日本固有の領土'],['japan','りょうかい','領海','海岸線から12海里'],['japan','しゅけん','主権','国家の三要素の1つ'],
+['pref','けんちょうしょざいち','県庁所在地','県の役所がある都市'],['pref','しが','滋賀','琵琶湖がある県'],['pref','にいがた','新潟','信濃川の河口の県'],['pref','ぎふ','岐阜','中部地方の内陸県'],['pref','えひめ','愛媛','県庁所在地は松山'],['pref','とちぎ','栃木','県庁所在地は宇都宮'],['pref','いばらき','茨城','県庁所在地は水戸'],
+['life','ねったいうりんきこう','熱帯雨林気候','1年中高温多雨'],['life','かんそうたい','乾燥帯','砂漠気候とステップ気候'],['life','えいきゅうとうど','永久凍土','1年中こおったままの土'],['life','ゆうぼく','遊牧','草と水を求めて移動する牧畜'],['life','ちちゅうかいせいきこう','地中海性気候','夏に乾燥する温帯'],
+['asia','けいざいとっく','経済特区','外国企業を誘致する地区'],['asia','かきょう','華僑','海外に住む中国の人々'],['asia','きせつふう','季節風','モンスーン'],['asia','せいさんせきにんせい','生産責任制','人民公社のあとの農業のしくみ'],['asia','ごうちんきぎょう','郷鎮企業','中国の農村の中小企業'],
+['euaf','こんごうのうぎょう','混合農業','家畜と穀物・飼料作物を組み合わせる'],['euaf','らくのう','酪農','乳牛を飼って乳製品をつくる'],['euaf','しょくみんち','植民地','ほかの国に支配された地域'],['euaf','きしょうきんぞく','希少金属','レアメタル'],['euaf','どれいぼうえき','奴隷貿易','16世紀からアフリカで行われた'],['euaf','こくさいかせん','国際河川','いくつもの国を流れる川'],
+['amoc','てきちてきさく','適地適作','自然条件に合った作物をつくる'],['amoc','こくもつ','穀物','米・小麦・とうもろこしなど'],['amoc','ろてんぼり','露天掘り','地表から直接ほる'],['amoc','はくごうしゅぎ','白豪主義','白人以外の移住を制限した政策'],['amoc','いみん','移民','ほかの国へ移り住む人々'],
+['chizu','しゅくしゃく','縮尺','実際の距離をちぢめた割合'],['chizu','とうこうせん','等高線','同じ高さを結んだ線'],['chizu','せんじょうち','扇状地','山地から平地に出るところの地形'],['chizu','さんかくす','三角州','河口付近の平らな地形'],['chizu','かがんだんきゅう','河岸段丘','川ぞいの階段状の地形'],
+['shizen','かんたいへいようぞうざんたい','環太平洋造山帯','太平洋をとりまく造山帯'],['shizen','たいりくだな','大陸棚','水深約200mまでの浅い海底'],['shizen','かいこう','海溝','太平洋側の深い海底のみぞ'],['shizen','おやしお','親潮','千島海流'],['shizen','つしまかいりゅう','対馬海流','日本海側の暖流'],['shizen','えきじょうか','液状化','地震で地面が液体のようになる'],['shizen','れいがい','冷害','夏の低温による農作物の被害'],
+['jinko','かそ','過疎','人口が減りすぎること'],['jinko','かみつ','過密','人口が集中しすぎること'],['jinko','こうれいか','高齢化','老年人口の割合が高くなる'],['jinko','げんかいしゅうらく','限界集落','65歳以上が過半数の集落'],
+['sangyo','そくせいさいばい','促成栽培','出荷時期を早める'],['sangyo','ようしょくぎょう','養殖業','いけすなどで育てて出荷'],['sangyo','さいばいぎょぎょう','栽培漁業','稚魚を放流して育ててからとる'],['sangyo','えんようぎょぎょう','遠洋漁業','遠くの海で行う漁業'],['sangyo','かこうぼうえき','加工貿易','原料を輸入し製品を輸出'],['sangyo','くうどうか','空洞化','工場の海外移転で国内産業がおとろえる'],['sangyo','げんたんせいさく','減反政策','米の作付けを減らす政策'],['sangyo','ぼうえきまさつ','貿易摩擦','貿易をめぐる国どうしの対立'],
+['west','あそさん','阿蘇山','世界最大級のカルデラ'],['west','ちくしへいや','筑紫平野','九州一の稲作地帯'],['west','みなまたびょう','水俣病','熊本県の公害病'],['west','りゅうきゅうおうこく','琉球王国','沖縄にあった国'],['west','せとないかい','瀬戸内海','中国地方と四国地方の間の海'],['west','さぬきへいや','讃岐平野','ため池が多い香川県の平野'],['west','びわこ','琵琶湖','日本最大の湖'],['west','きいさんち','紀伊山地','近畿地方の南部の山地'],['west','しんじゅ','真珠','英虞湾で養殖'],['west','はんしんこうぎょうちたい','阪神工業地帯','大阪・兵庫の工業地帯'],
+['mid','わじゅう','輪中','堤防で囲んだ土地'],['mid','ひださんみゃく','飛驒山脈','日本アルプスのいちばん北'],['mid','よくせいさいばい','抑制栽培','出荷時期をおくらせる'],['mid','せいみつきかい','精密機械','諏訪・岡谷で発達'],['mid','ごうせつちたい','豪雪地帯','雪がとくに多い地域'],['mid','きんこうのうぎょう','近郊農業','大都市の近くで行う農業'],['mid','つまごいむら','嬬恋村','群馬県。キャベツ'],['mid','のうびへいや','濃尾平野','木曽川が流れる平野'],['mid','とねがわ','利根川','流域面積が日本一'],['mid','とうじき','陶磁器','瀬戸・多治見'],
+['north','おううさんみゃく','奥羽山脈','東北地方の中央の山脈'],['north','さんりくかいがん','三陸海岸','東北のリアス海岸'],['north','しおめ','潮目','寒流と暖流がぶつかるところ'],['north','かんたく','干拓','湖や海をほして陸地にする'],['north','とんでんへい','屯田兵','北海道の開拓にあたった'],['north','こんせんだいち','根釧台地','北海道の酪農地帯'],['north','とかちへいや','十勝平野','北海道の畑作地帯'],['north','きゃくど','客土','ほかから土を運び入れる'],['north','のうむ','濃霧','夏の北海道の太平洋側'],['north','りゅうひょう','流氷','冬のオホーツク海'],['north','かんとう','竿燈','秋田の夏まつり'],['north','なんぶてっき','南部鉄器','岩手県の伝統的工芸品'],
+['data','せいれいしていとし','政令指定都市','人口50万人以上で県なみの権限'],['data','かさいりゅう','火砕流','雲仙岳で1991年に発生']
+];
+
+/* ===== 白地図にかく =====
+ m:'w' 世界／'j' 日本　ty: lat 緯線／lon 経線／dir 向き／seg 2点を結ぶ／path なぞる */
+const MT=[
+{id:'eq',m:'w',lab:'globe',at:2,n:'赤道を引く',p:'赤道を、地図の端から端まで1本の線で引こう。',ty:'lat',v:0,tol:5,hint:[[103.8,1.3,'シンガポール'],[-50,0,'アマゾン川河口'],[4,1,'ギニア湾']],ex:'赤道は、ギニア湾・アマゾン川河口・シンガポールのすぐ南を通る。'},
+{id:'pm',m:'w',lab:'globe',at:1,n:'本初子午線を引く',p:'経度0度の本初子午線を、上から下まで引こう。',ty:'lon',v:0,tol:6,hint:[[-0.1,51.5,'ロンドン'],[4,1,'ギニア湾']],ex:'本初子午線はロンドンを通り、ギニア湾で赤道と交わる。'},
+{id:'tr',m:'w',lab:'globe',at:3,n:'北回帰線を引く',p:'北回帰線（北緯約23.4度）を引こう。',ty:'lat',v:23.4,tol:5,hint:[[121,23.5,'台湾'],[10,23.4,'サハラ砂漠']],ex:'北回帰線は台湾やサハラ砂漠を通る。夏至の日に太陽が真上にくる限界の線。'},
+{id:'idl',m:'w',lab:'time',at:2,n:'180度の経線を引く',p:'日付変更線のもとになる、180度の経線を引こう。',ty:'lon',v:180,tol:7,hint:[[174.8,-41.3,'ニュージーランド'],[-169,65.6,'ベーリング海峡']],ex:'180度の経線は太平洋のまん中。ニュージーランドのすぐ東、ベーリング海峡のあたりを通る。'},
+{id:'e135',m:'w',lab:'time',at:0,n:'東経135度を引く',p:'日本の標準時子午線、東経135度を引こう。',ty:'lon',v:135,tol:5,hint:[[135,34.65,'明石'],[134,-25,'オーストラリアの中央']],ex:'東経135度は兵庫県明石市を通り、オーストラリア大陸の中央を通る。'},
+{id:'wes',m:'w',lab:'time',at:10,n:'偏西風の向き',p:'偏西風が吹く向きを、中緯度の上に矢印（線）でかこう。かき始めが風上。',ty:'dir',ang:0,tol:35,zone:'mid',ans:[[[150,45],[-145,45]],[[-20,48],[30,52]]],ex:'偏西風は中緯度（30〜60度）を西から東へ吹く。東行きの飛行機は追い風で速い。'},
+{id:'gc',m:'w',lab:'map',at:9,n:'東京→ロンドンの最短コース',p:'東京からロンドンまでの最短コース（大圏航路）をかこう。',ty:'path',gc:[[139.7,35.7],[-0.1,51.5]],tol:900,hint:[[139.7,35.7,'東京'],[-0.1,51.5,'ロンドン']],ex:'最短コースは高緯度側にふくらむ。ロシア北部からスカンディナビア半島の上空を通る。'},
+{id:'n40',m:'w',lab:'japan',at:12,n:'北緯40度を引く',p:'秋田県を通る北緯40度の緯線を引こう。日本と同じ緯度の国がわかる。',ty:'lat',v:40,tol:5,hint:[[140,40,'秋田'],[116.4,39.9,'ペキン'],[-3.7,40.4,'マドリード']],ex:'北緯40度は秋田・ペキン・地中海（スペイン・イタリア・ギリシャ）・アメリカを通る。'},
+{id:'w100',m:'w',lab:'amoc',at:4,n:'西経100度を引く',p:'アメリカの農業の境になる、西経100度の経線を引こう。',ty:'lon',v:-100,tol:7,hint:[[-100,40,'アメリカの中央']],ex:'西経100度は年降水量500mmの線とほぼ重なる。東は畑作、西は放牧。'},
+{id:'ring',m:'w',lab:'shizen',at:0,n:'環太平洋造山帯をなぞる',p:'環太平洋造山帯を、ニュージーランドから南アメリカの南まで、太平洋をとりまくようになぞろう。',ty:'path',pts:[[175,-41],[150,-6],[124,10],[138,36],[158,54],[-170,53],[-150,61],[-118,45],[-102,19],[-77,-8],[-70,-33],[-72,-50]],tol:1300,ex:'ニュージーランド→日本列島→アリューシャン→ロッキー山脈→アンデス山脈。火山や地震が多い。'},
+{id:'alp',m:'w',lab:'shizen',at:0,n:'アルプス・ヒマラヤ造山帯をなぞる',p:'アルプス・ヒマラヤ造山帯を、アルプス山脈からインドネシアまでなぞろう。',ty:'path',pts:[[7,46],[25,41],[40,39],[55,34],[72,35],[86,28],[96,23],[100,2],[112,-8]],tol:1100,ex:'アルプス山脈→西アジアの高原→ヒマラヤ山脈→インドネシア。ユーラシア大陸の南を東西にのびる。'},
+{id:'win',m:'j',lab:'shizen',at:6,n:'冬の季節風の向き',p:'冬の季節風が吹く向きを、日本列島の上に矢印（線）でかこう。かき始めが風上。',ty:'dir',ang:45,tol:38,ans:[[[131,42],[138.5,36.5]]],ex:'冬は大陸から北西の季節風。日本海で水蒸気をふくみ、日本海側に雪を降らせる。'},
+{id:'sum',m:'j',lab:'shizen',at:6,n:'夏の季節風の向き',p:'夏の季節風が吹く向きをかこう。かき始めが風上。',ty:'dir',ang:-135,tol:38,ans:[[[143,30],[136.5,35]]],ex:'夏は太平洋から南東の季節風。太平洋側に雨を降らせる。'},
+{id:'yam',m:'j',lab:'north',at:7,n:'やませの向き',p:'やませが吹く向きをかこう。かき始めが風上。',ty:'dir',ang:135,tol:38,zone:'yam',ans:[[[147,43.5],[141.8,39.5]]],ex:'やませは夏に北東から東北地方の太平洋側へ吹く、冷たく湿った風。'},
+{id:'kuro',m:'j',lab:'shizen',at:5,n:'黒潮（日本海流）をかく',p:'黒潮が流れる道すじを、流れる向きにかこう。',ty:'path',dirn:1,pts:[[124.5,24.5],[128.5,28.5],[131.8,30.8],[135.3,32.6],[138.8,33.7],[141.6,35.4],[145,36.6]],tol:230,ex:'黒潮は暖流。沖縄の西から九州・四国・本州の太平洋側を北東へ流れ、房総半島の沖で東へ向かう。'},
+{id:'oya',m:'j',lab:'shizen',at:5,n:'親潮（千島海流）をかく',p:'親潮が流れる道すじを、流れる向きにかこう。',ty:'path',dirn:1,pts:[[149.5,45.5],[146.5,42.6],[144,40.8],[142.6,38.8],[142,37]],tol:230,ex:'親潮は寒流。千島列島から北海道・東北の太平洋側を南へ流れ、三陸沖で黒潮とぶつかる（潮目）。'},
+{id:'tsu',m:'j',lab:'shizen',at:5,n:'対馬海流をかく',p:'対馬海流が流れる道すじを、流れる向きにかこう。',ty:'path',dirn:1,pts:[[127.5,31],[129.4,34.4],[132,36.1],[135.5,36.9],[138.2,38.6],[139.5,41]],tol:210,ex:'対馬海流は暖流。対馬海峡から日本海側を北東へ流れる。冬の雪のもとになる水蒸気を出す。'},
+{id:'fos',m:'j',lab:'shizen',at:2,n:'糸魚川・静岡構造線を引く',p:'フォッサマグナの西のふち、糸魚川・静岡構造線を引こう。',ty:'seg',a:[137.86,37.04],b:[138.38,34.98],tol:75,hint:[[137.86,37.04,'糸魚川'],[138.38,34.98,'静岡']],ex:'新潟県の糸魚川と静岡を結ぶ線。ここから東がフォッサマグナで、東北日本と西南日本を分ける。'},
+{id:'ou',m:'j',lab:'north',at:1,n:'奥羽山脈をなぞる',p:'東北地方を東西に分ける奥羽山脈をなぞろう。',ty:'path',pts:[[140.9,40.9],[140.85,39.8],[140.75,38.9],[140.45,38.1],[140.1,37.5]],tol:65,ex:'奥羽山脈は東北地方の中央を南北に走る。東が太平洋側、西が日本海側。'},
+{id:'belt',m:'j',lab:'sangyo',at:5,n:'太平洋ベルトをなぞる',p:'工業地域が集中する太平洋ベルトを、関東から九州北部までなぞろう。',ty:'path',pts:[[140,35.6],[138.4,35],[137,35],[135.5,34.7],[133.8,34.5],[132.4,34.3],[130.9,33.9]],tol:110,ex:'関東地方から東海・近畿・瀬戸内をへて九州北部まで。工業地域と人口が集中する。'},
+{id:'j135',m:'j',lab:'west',at:25,n:'東経135度を引く（日本）',p:'日本の標準時子午線、東経135度を引こう。',ty:'lon',v:135,tol:.8,hint:[[135,34.65,'明石']],ex:'東経135度は兵庫県明石市を通る。淡路島の北の端あたり。'},
+{id:'j40',m:'j',lab:'north',at:3,n:'北緯40度を引く（日本）',p:'北緯40度の緯線を引こう。',ty:'lat',v:40,tol:.7,hint:[[140,40,'八郎潟（大潟村）']],ex:'北緯40度は秋田県の八郎潟（大潟村）と岩手県を通る。'}
+];
+
+/* ================= v2：解説に組みこむギミック・写真・Apple Pencil ================= */
+S.gm=S.gm||{};S.gx=S.gx||{};
+const labChap=id=>{const i=CHS.findIndex(c=>c.labs.some(l=>l.id===id));return i>=0?CHS[i].chap:''};
+const labName=id=>{for(const c of CHS)for(const l of c.labs)if(l.id===id)return l.name;return''};
+/* 記録（ギミック・手書き共通） */
+function recx(kind,name,ok,chap,ref){Gas.log(chap||curChap(),kind,name,ref||'',ok?'○':'×');const k=kind+'｜'+name,q=S.gx[k]||(S.gx[k]={ok:0,ng:0});ok?q.ok++:q.ng++;q.last=ok?1:0;save();if(ok){Snd.ok();burst()}else Snd.tick()}
+
+/* ---------- 写真 ---------- */
+const PH={c:{},get(t){return this.c[t]||(this.c[t]=fetch('https://ja.wikipedia.org/w/api.php?action=query&redirects=1&titles='+encodeURIComponent(t)+'&prop=pageimages&piprop=thumbnail&pithumbsize=640&format=json&origin=*').then(r=>r.json()).then(j=>{const p=Object.values(j.query.pages)[0];return p&&p.thumbnail?p.thumbnail.source:null}).catch(()=>{delete this.c[t];return null}))}};
+const photosFor=(raw,used)=>{const t=raw.replace(/[{}]/g,'').replace(/<[^>]+>/g,''),o=[];PHOTO.forEach((p,i)=>{if(o.length<2&&!used[i]&&t.includes(p[0])){used[i]=1;o.push(i)}});return o};
+function phFig(host,i){const p=PHOTO[i],f=document.createElement('figure');f.className='phf';f.style.display='none';f.innerHTML=`<img alt="${p[2]}"><figcaption>${p[2]}　<a href="https://ja.wikipedia.org/wiki/${encodeURIComponent(p[1])}" target="_blank" rel="noopener">写真：Wikipedia「${p[1]}」</a></figcaption>`;host.appendChild(f);
+ return PH.get(p[1]).then(u=>{if(!u){f.remove();return 0}const im=$('img',f);im.onerror=()=>f.remove();im.src=u;f.style.display='';return 1})}
+function showPh(box){if(box.dataset.on)return;box.dataset.on=1;box.innerHTML='';const ids=box.dataset.p.split(',').map(Number);box.classList.toggle('two',ids.length===2);Promise.all(ids.map(i=>phFig(box,i))).then(r=>{if(r.filter(x=>x).length<2)box.classList.remove('two');if(!r.some(x=>x)){delete box.dataset.on;box.innerHTML='<span class="phh">📷 写真は、インターネットにつながっているときに出ます　</span><button class="phb">もう一度</button>'}})}
+
+/* ---------- 手書きパッド ---------- */
+const PADS=[];let PEN=false,FINGER=false;
+function Pad(host,o={}){const wrap=document.createElement('div');wrap.className='pad';
+ wrap.innerHTML=`<canvas></canvas><div class="padbar"><button class="pb on" data-t="pen">✏️ ペン</button><button class="pb" data-t="era">消しゴム</button><button class="pb" data-t="undo">↩ 1つもどす</button><button class="pb" data-t="clr">全部消す</button><button class="pb fg" data-t="fg" style="display:none"></button><span class="pm"></span></div>`;host.appendChild(wrap);
+ const cv=$('canvas',wrap),P={el:wrap,cv,strokes:[],W:0,H:0,over:null};let c,mode='pen',cur=null,scr=null;
+ const lw=p=>(o.lw||2.6)*(.55+(p||.5)*.9);
+ const seg=(a,b)=>{c.strokeStyle=o.color||'#1b2a6b';c.lineCap='round';c.lineJoin='round';c.lineWidth=lw(b[2]);c.beginPath();c.moveTo(a[0]*P.W,a[1]*P.H);c.lineTo(b[0]*P.W,b[1]*P.H);c.stroke()};
+ P.draw=()=>{if(!c)return;c.clearRect(0,0,P.W,P.H);o.bg&&o.bg(c,P.W,P.H);P.strokes.forEach(s=>{if(s.length===1)seg(s[0],[s[0][0]+.001,s[0][1],s[0][2]]);for(let i=1;i<s.length;i++)seg(s[i-1],s[i])});P.over&&P.over(c,P.W,P.H)};
+ P.size=()=>{const w=cv.clientWidth;if(!w)return;P.W=w;P.H=Math.round(typeof o.h==='function'?o.h(w):w*(o.ratio||.5));const d=Math.min(2,devicePixelRatio||1);cv.style.height=P.H+'px';cv.width=Math.round(w*d);cv.height=Math.round(P.H*d);c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);P.draw()};
+ P.clear=()=>{P.strokes.length=0;P.over=null;P.draw()};P.empty=()=>!P.strokes.length;
+ P.pts=()=>P.strokes.map(s=>s.map(p=>[p[0]*P.W,p[1]*P.H]));
+ const fgb=$('.fg',wrap),pm=$('.pm',wrap),note=()=>{if(PEN){fgb.style.display='';fgb.textContent=FINGER?'指でも書く：オン':'指でも書く：オフ';fgb.classList.toggle('on',FINGER);pm.textContent=FINGER?'':'Pencilで書く／指はスクロール'}};P.note=note;
+ const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,e.pointerType==='pen'?(e.pressure||.5):.5]};
+ const erase=q=>{const n=P.strokes.length;for(let i=n-1;i>=0;i--)if(P.strokes[i].some(p=>Math.hypot((p[0]-q[0])*P.W,(p[1]-q[1])*P.H)<14))P.strokes.splice(i,1);if(P.strokes.length!==n)P.draw()};
+ cv.addEventListener('pointerdown',e=>{if(e.pointerType==='pen'&&!PEN){PEN=true;PADS.forEach(p=>p.note())}
+  if(PEN&&!FINGER&&e.pointerType==='touch'){scr={id:e.pointerId,y:e.clientY};return}
+  e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+  if(mode==='era'){cur='era';erase(pos(e));return}cur=[pos(e)];P.strokes.push(cur);seg(cur[0],[cur[0][0]+.001,cur[0][1],cur[0][2]])});
+ cv.addEventListener('pointermove',e=>{if(scr&&e.pointerId===scr.id){window.scrollBy(0,scr.y-e.clientY);scr.y=e.clientY;return}if(!cur)return;e.preventDefault();
+  if(cur==='era'){erase(pos(e));return}const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];(ev.length?ev:[e]).forEach(x=>{const q=pos(x),l=cur[cur.length-1];if(Math.hypot((q[0]-l[0])*P.W,(q[1]-l[1])*P.H)<.8)return;cur.push(q);seg(l,q)})});
+ const up=e=>{if(scr&&e.pointerId===scr.id){scr=null;return}if(cur){cur=null;o.onchange&&o.onchange(P)}};
+ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('touchstart',e=>{if(!(PEN&&!FINGER))e.preventDefault()},{passive:false});
+ $('.padbar',wrap).addEventListener('click',e=>{const b=e.target.closest('.pb');if(!b)return;const t=b.dataset.t;Snd.tick();
+  if(t==='pen'||t==='era'){mode=t;$$('.pb',wrap).forEach(x=>{if(x.dataset.t==='pen'||x.dataset.t==='era')x.classList.toggle('on',x===b)})}
+  else if(t==='undo'){P.strokes.pop();P.draw()}else if(t==='clr'){P.strokes.length=0;P.draw()}else if(t==='fg'){FINGER=!FINGER;PADS.forEach(p=>p.note())}});
+ PADS.push(P);note();requestAnimationFrame(P.size);return P}
+addEventListener('resize',()=>{for(let i=PADS.length-1;i>=0;i--){if(!PADS[i].el.isConnected)PADS.splice(i,1);else PADS[i].size()}});
+const bgLines=(c,w,h)=>{c.strokeStyle='#d9e3ee';c.lineWidth=1;for(let y=46;y<h-6;y+=46){c.beginPath();c.moveTo(8,y);c.lineTo(w-8,y);c.stroke()}};
+const bgCells=n=>(c,w,h)=>{const s=Math.min(h-12,(w-12)/n),x0=(w-s*n)/2,y0=(h-s)/2;for(let i=0;i<n;i++){const x=x0+i*s;c.strokeStyle='#b9a98a';c.lineWidth=1.4;c.setLineDash([]);c.strokeRect(x+2,y0+2,s-4,s-4);c.strokeStyle='#e6dcc6';c.lineWidth=1;c.setLineDash([4,4]);c.beginPath();c.moveTo(x+s/2,y0+4);c.lineTo(x+s/2,y0+s-4);c.moveTo(x+4,y0+s/2);c.lineTo(x+s-4,y0+s/2);c.stroke()}c.setLineDash([])};
+
+/* ---------- 記述を手で書く（道場・ペンシルコーナー共通） ---------- */
+function writeTask(host,head,Q,cb){host.onclick=null;host.innerHTML=head+`<div class="q">${Q.q}</div><div class="note">Apple Pencil（または指）で、答えを文で書こう。</div><div class="wp"></div><div class="btns"><button class="btn djm">模範解答とくらべる</button><button class="btn ghost kb">⌨ キーボードで書く</button></div><div class="fb"></div>`;
+ const wp=$('.wp',host);let pad=Pad(wp,{h:()=>236,bg:bgLines});
+ $('.kb',host).onclick=e=>{Snd.tick();if(pad){pad=null;wp.innerHTML='<textarea placeholder="ここに書く"></textarea>';e.target.textContent='✏️ 手で書く'}else{wp.innerHTML='';pad=Pad(wp,{h:()=>236,bg:bgLines});e.target.textContent='⌨ キーボードで書く'}};
+ $('.djm',host).onclick=()=>{Snd.pop();$('.fb',host).innerHTML=`<div class="exp"><b>模範解答</b><br>${Q.model}<br><br><b>チェックポイント</b>（自分の答えに入っていたら印をつける）${Q.pts.map(p=>`<label class="chk"><input type="checkbox">${p}</label>`).join('')}</div><div class="q" style="margin-top:10px">自分の答えは？</div><div class="btns"><button class="btn alt" data-s="1">◎ 書けた</button><button class="btn ghost" data-s="0">△ 一部だけ</button><button class="btn ghost" data-s="0">× 書けなかった</button></div>`;
+  $('.fb',host).scrollIntoView({behavior:'smooth',block:'nearest'});
+  $('.fb',host).onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;cb(b.dataset.s==='1')}}}
+
+/* ---------- 解説の中のギミック ---------- */
+const GM={
+ y(el,x,gid,lab){const done=S.gm[gid],o=shuffle(x.o.map((t,i)=>({t,ok:i===0})));
+  el.innerHTML=`<div class="gh"><span>🎯 まず予想してから読む</span>${done?'<span class="dn">✓</span>':''}</div><div class="q">${x.q}</div><div class="opts">${o.map((a,i)=>`<button class="opt" data-i="${i}">${a.t}</button>`).join('')}</div><div class="fb">${done?'':'<div class="note" style="margin-top:6px">予想すると、下の要点が開きます。</div>'}</div>`;
+  const fin=(ok,b)=>{$$('.opt',el).forEach((q,i)=>{q.disabled=true;if(o[i].ok)q.classList.add('ok')});if(b&&!ok)b.classList.add('ng');$('.fb',el).innerHTML=`<div class="exp">${b?`<span class="verdict ${ok?'ok':'ng'}">${ok?'そのとおり！':'ざんねん'}</span><br>`:''}${x.say}<br><span class="note">▼ 下の要点でたしかめよう</span></div>`};
+  if(done){fin(true,null);return}
+  el.onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const ok=o[+b.dataset.i].ok;fin(ok,b);S.gm[gid]=1;save();let n=el.nextElementSibling;while(n&&n.classList.contains('gmk'))n=n.nextElementSibling;n&&n.classList.remove('lock');recx('予想',x.n,ok,labChap(lab));if(!ok)Snd.ng()}},
+ c(el,x,gid,lab){let next=0,miss=0;const N=x.steps.length;
+  const start=()=>{next=0;miss=0;el.innerHTML=`<div class="gh"><span>🔗 なぜ？をつなぐ</span>${S.gm[gid]?'<span class="dn">✓</span>':''}</div><div class="q">${x.q}</div><div class="chn"></div><div class="pool"><div class="nx1">はじめに来るものからタップ</div>${shuffle(x.steps.map((s,i)=>i)).map(i=>`<button data-i="${i}">${x.steps[i]}</button>`).join('')}</div><div class="fb"></div>`};
+  const fin=()=>{$('.pool',el).remove();S.gm[gid]=1;save();recx('なぜ',x.n,miss===0,labChap(lab));$('.gh',el).innerHTML='<span>🔗 なぜ？をつなぐ</span><span class="dn">✓</span>';
+   $('.fb',el).innerHTML=`<div class="note" style="margin-top:6px">${miss?`つながった！（まちがい ${miss}回）`:'1回でつながった！'}　この流れを、何も見ないで一文にできる？</div><div class="btns"><button class="btn alt wr">✏️ 一文にして手で書く</button><button class="btn ghost sm">文を見る</button><button class="btn ghost re">もう一度</button></div><div class="wz"></div>`};
+  start();
+  el.onclick=e=>{const b=e.target.closest('.pool button');if(b){const i=+b.dataset.i;if(i===next){Snd.pop();const ch=$('.chn',el);if(next)ch.insertAdjacentHTML('beforeend','<div class="ar">▼</div>');ch.insertAdjacentHTML('beforeend',`<div class="st">${x.steps[i]}</div>`);b.remove();next++;const h=$('.nx1',el);if(h)h.textContent='その次に来るものは？';if(next===N)fin()}else{miss++;Snd.ng();b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}return}
+   const wz=$('.wz',el);if(!wz)return;
+   if(e.target.closest('.re')){start();return}
+   if(e.target.closest('.sm')){Snd.pop();if(!$('.wmodel',wz))wz.insertAdjacentHTML('beforeend',`<div class="wmodel">${x.w}</div>`);return}
+   if(e.target.closest('.wr')){if($('.pad',wz))return;Snd.tick();const m=$('.wmodel',wz);m&&m.remove();$('.chn',el).style.filter='blur(7px)';Pad(wz,{h:()=>190,bg:bgLines});wz.insertAdjacentHTML('beforeend','<div class="btns"><button class="btn cmp">模範とくらべる</button></div>');return}
+   if(e.target.closest('.cmp')){Snd.pop();$('.chn',el).style.filter='';e.target.closest('.btns').outerHTML=`<div class="wmodel">${x.w}</div><div class="btns"><button class="btn alt" data-w="1">◎ 書けた</button><button class="btn ghost" data-w="0">△ もう少し</button></div>`;return}
+   const w=e.target.closest('[data-w]');if(w){recx('手書き（なぜ）',x.n,w.dataset.w==='1',labChap(lab));w.closest('.btns').innerHTML='<span class="note">記録しました。</span>'}}},
+ s(el,x,gid,lab){let q,miss,busy;const nb=x.bins.length;
+  const card=()=>{$('.scard',el).className='scard';$('.scard',el).textContent=x.cards[q[0]][0];$('.rest',el).textContent='のこり '+q.length};
+  const start=()=>{q=shuffle(x.cards.map((c,i)=>i));miss=0;busy=false;el.innerHTML=`<div class="gh"><span>🗂 仕分け</span>${S.gm[gid]?'<span class="dn">✓</span>':''}</div><div class="q">${x.q}　<span class="note rest"></span></div><div class="scard"></div><div class="bins${nb===4?' b4':''}" style="grid-template-columns:repeat(${nb===4?2:nb},1fr)">${x.bins.map((b,i)=>`<button class="bin" data-b="${i}">${b}<small></small></button>`).join('')}</div><div class="fb"></div>`;card()};
+  start();
+  el.onclick=e=>{if(e.target.closest('.re')){start();return}const b=e.target.closest('.bin');if(!b||busy||!q.length)return;const ci=q[0],ans=x.cards[ci][1],ok=+b.dataset.b===ans,bins=$$('.bin',el);
+   if(ok){Snd.pop();bins[ans].classList.add('hit');$('small',bins[ans]).insertAdjacentHTML('beforeend',`<span>${x.cards[ci][0]}</span>`);q.shift();busy=true;$('.scard',el).classList.add('fly');setTimeout(()=>{bins[ans].classList.remove('hit');busy=false;if(q.length)card();else{$('.scard',el).style.display='none';$('.rest',el).textContent='';S.gm[gid]=1;save();recx('仕分け',x.n,miss===0,labChap(lab));$('.gh',el).innerHTML='<span>🗂 仕分け</span><span class="dn">✓</span>';$('.fb',el).innerHTML=`<div class="note" style="margin-top:8px">${miss?`全部仕分けた！（まちがい ${miss}回）`:'まちがいなしで全部仕分けた！'}</div><div class="btns"><button class="btn ghost re">もう一度</button></div>`}},280)}
+   else{miss++;Snd.ng();b.classList.add('miss');bins[ans].classList.add('hit');busy=true;setTimeout(()=>{b.classList.remove('miss');bins[ans].classList.remove('hit');q.push(q.shift());busy=false;card()},850)}}}
+};
+
+/* ---------- 要点（ギミック・写真つき） ---------- */
+renderKP=function(id){const host=$('#kp-'+id),items=KP[id],kj=KJ.filter(k=>k[0]===id).length,X=(KX[id]||[]).concat(MT.filter(t=>t.lab===id).map(T=>({t:'m',at:T.at,T})),kj?[{t:'k',at:-1}]:[]),used={};let n=0;
+ const shell=(x,j)=>`<li class="gmk gm-${x.t}" data-g="${j}"></li>`;
+ host.innerHTML='<div class="kpbar"><span>確認</span><div class="bar"><i></i></div><span class="cnt"></span></div><ul class="kp">'+items.map((it,i)=>{if(typeof it==='string')return`<li class="sub">${it}</li>`;
+   const plus=/class="hd"/.test(it[0]);const body=it[0].replace(/\{\{(.+?)\}\}/g,(m,a)=>{const k=id+':'+(n++);return `<button class="blank${S.reveal[k]?' open':''}" data-k="${k}">${a}</button>`});
+   const ph=photosFor(it[0],used),lock=X.some((x,j)=>x.t==='y'&&x.at===i&&!S.gm[id+'/'+j]);
+   return X.map((x,j)=>x.t==='y'&&x.at===i?shell(x,j):'').join('')+`<li class="${plus?'plus':''}${lock?' lock':''}">${body}${it[1]?`<span class="ref">ワーク ${it[1]}</span>`:''}${ph.length?`<div class="phs" data-p="${ph.join(',')}"></div>`:''}</li>`+X.map((x,j)=>x.t!=='y'&&x.at===i?shell(x,j):'').join('')}).join('')+X.map((x,j)=>x.t==='k'?shell(x,j):'').join('')+'</ul>';
+ $$('.gmk',host).forEach(el=>{const j=+el.dataset.g,x=X[j];GM[x.t](el,x,id+'/'+j,id)});
+ const phState=li=>{const box=$('.phs',li);if(!box||box.dataset.on)return;const all=!$$('.blank:not(.open)',li).length;box.innerHTML=all?'<button class="phb">📷 写真を見る</button>':'<span class="phh">📷 ふせんを全部めくると写真が出ます</span>'};
+ $$('.kp>li',host).forEach(phState);
+ const upd=()=>{const o=$$('.blank.open',host).length;$('.bar i',host).style.width=(o/n*100)+'%';$('.cnt',host).textContent=o+'/'+n;homeProg()};
+ host.onclick=e=>{const pb=e.target.closest('.phb');if(pb){Snd.tick();showPh(pb.closest('.phs'));return}
+  const b=e.target.closest('.blank');if(!b)return;const k=b.dataset.k,li=b.closest('li');if(b.classList.toggle('open')){S.reveal[k]=1;Snd.pop();const box=$('.phs',li);if(box&&!$$('.blank:not(.open)',li).length)showPh(box)}else{delete S.reveal[k];phState(li)}save();upd();if($$('.blank.open',host).length===n){Snd.fan();burst(40);Gas.log(curChap(),'要点確認',id,'','全部確認')}};
+ KP[id].total=n;upd()};
+
+/* ---------- 白地図にかく ---------- */
+const MAPBG={};
+function mapProj(m,w,h){return m==='w'?d3.geoEquirectangular().rotate([-150,0]).fitExtent([[1,1],[w-1,h-1]],{type:'Sphere'}):d3.geoMercator().fitExtent([[4,4],[w-4,h-4]],{type:'LineString',coordinates:[[123,24.3],[150.5,46]]})}
+function mapBg(m){return(c,w,h)=>{const key=m+w;let off=MAPBG[key];if(!off){off=MAPBG[key]=document.createElement('canvas');const d=Math.min(2,devicePixelRatio||1);off.width=w*d;off.height=h*d;const g=off.getContext('2d');g.setTransform(d,0,0,d,0,0);const pr=mapProj(m,w,h),P=d3.geoPath(pr,g);g.fillStyle='#e6f0f6';g.fillRect(0,0,w,h);
+   if(m==='w'){g.beginPath();P(LAND);g.fillStyle='#f6efd9';g.fill();g.strokeStyle='#8c9aa5';g.lineWidth=.8;g.stroke();g.beginPath();P(BORDERS);g.strokeStyle='rgba(120,130,140,.35)';g.lineWidth=.5;g.stroke()}
+   else{g.beginPath();P(LAND);g.fillStyle='#efe9d6';g.fill();EA.features.forEach(f=>{g.beginPath();P(f);g.fillStyle=f.properties.n==='Japan'?'#fbf4d8':'#ece6d2';g.fill();g.strokeStyle='#8c9aa5';g.lineWidth=.8;g.stroke()})}}
+  c.drawImage(off,0,0,w,h)}}
+const angd=(a,b)=>{let d=((a-b)%360+540)%360-180;return Math.abs(d)};
+const fl1=(v,ns)=>(v>=0?ns[0]:ns[1])+(Math.round(Math.abs(v)*10)/10)+'度';
+function mapJudge(T,pad){const pr=mapProj(T.m,pad.W,pad.H),S0=pad.pts(),all=[].concat(...S0);if(all.length<4)return{ok:null,msg:'まず地図の上に線をかこう。'};
+ const ll=all.map(p=>pr.invert(p)).filter(p=>p&&isFinite(p[0])&&isFinite(p[1]));const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+ const fine=T.m==='j';
+ if(T.ty==='lat'){if(Math.max(...xs)-Math.min(...xs)<pad.W*.3)return{ok:null,msg:'もっと長く、横にまっすぐ引こう。'};const m=ll.reduce((a,p)=>a+p[1],0)/ll.length,d=Math.abs(m-T.v);return{ok:d<=T.tol,msg:`あなたの線は ${fine?fl1(m,['北緯','南緯']):fLat(m)} あたり。正しい位置とのずれは約${fine?Math.round(d*10)/10:Math.round(d)}度。`}}
+ if(T.ty==='lon'){if(Math.max(...ys)-Math.min(...ys)<pad.H*.3)return{ok:null,msg:'もっと長く、縦にまっすぐ引こう。'};let sx=0,sy=0;ll.forEach(p=>{sx+=Math.cos(p[0]*D2R);sy+=Math.sin(p[0]*D2R)});const m=Math.atan2(sy,sx)/D2R,d=angd(m,T.v);return{ok:d<=T.tol,msg:`あなたの線は ${fine?fl1(m,['東経','西経']):fLon(m)} あたり。正しい位置とのずれは約${fine?Math.round(d*10)/10:Math.round(d)}度。`}}
+ if(T.ty==='dir'){const s=S0.reduce((a,b)=>b.length>a.length?b:a),a=s[0],b=s[s.length-1],len=Math.hypot(b[0]-a[0],b[1]-a[1]);if(len<pad.W*.08)return{ok:null,msg:'もう少し長い線でかこう。かき始めが風上、かき終わりが風下。'};
+  const ang=Math.atan2(b[1]-a[1],b[0]-a[0])/D2R,d=angd(ang,T.ang),from=DIR8[Math.round(((ang-90+360)%360)/45)%8];const mid=pr.invert([(a[0]+b[0])/2,(a[1]+b[1])/2])||[0,0];let zok=true,zm='';
+  if(T.zone==='mid'){const la=Math.abs(mid[1]);zok=la>=28&&la<=65;zm=zok?'':'　場所は中緯度（緯度30〜60度）にかこう。'}
+  if(T.zone==='yam'){zok=mid[0]>=139.5&&mid[1]>=36.5&&mid[1]<=45;zm=zok?'':'　場所は東北地方の太平洋側の沖にかこう。'}
+  return{ok:d<=T.tol&&zok,msg:`あなたの矢印は「${from}から吹く風」。${d<=T.tol?'向きは合っている。':'向きがちがう。'}${zm}`}}
+ if(T.ty==='seg'){const s=S0.reduce((a,b)=>b.length>a.length?b:a),a=pr.invert(s[0]),b=pr.invert(s[s.length-1]),km=(p,q)=>toKm(d3.geoDistance(p,q));const d=Math.min(Math.max(km(a,T.a),km(b,T.b)),Math.max(km(a,T.b),km(b,T.a)));return{ok:d<=T.tol,msg:`線の両端と、正しい両端とのずれは最大で約${Math.round(d/10)*10}km。`}}
+ const A=ansPts(T),step=Math.max(1,Math.floor(ll.length/160)),U=ll.filter((p,i)=>i%step===0),km=(p,q)=>toKm(d3.geoDistance(p,q));
+ let sum=0;U.forEach(p=>{let m=1e9;A.forEach(q=>{const d=km(p,q);if(d<m)m=d});sum+=m});const mean=sum/U.length;let cov=0;A.forEach(q=>{if(U.some(p=>km(p,q)<=T.tol))cov++});cov/=A.length;
+ let rev=false;if(T.dirn){const f=ll[0];rev=km(f,A[0])>km(f,A[A.length-1])}
+ return{ok:mean<=T.tol&&cov>=.6&&!rev,msg:`正しい道すじの約${Math.round(cov*100)}%をなぞれた。線のずれは平均で約${Math.round(mean/10)*10}km。${rev?'　流れる向きが逆。かき始めを上流側にしよう。':''}`}}
+function ansPts(T){const src=T.gc||T.pts,o=[];for(let i=1;i<src.length;i++){const f=d3.geoInterpolate(src[i-1],src[i]),k=T.gc?60:8;for(let j=(i>1?1:0);j<=k;j++)o.push(f(j/k))}return o}
+function mapOver(T,showAns,showHint){return(c,w,h)=>{const pr=mapProj(T.m,w,h),G='#12924f';c.save();
+  const lab=(x,y,s,col)=>{c.font='700 12px "Hiragino Sans","Noto Sans JP",sans-serif';const tw=c.measureText(s).width;x=clamp(x,tw/2+4,w-tw/2-4);y=clamp(y,14,h-6);c.textAlign='center';c.lineWidth=3.5;c.strokeStyle='rgba(255,255,255,.95)';c.strokeText(s,x,y);c.fillStyle=col;c.fillText(s,x,y)};
+  if(showHint||showAns)(T.hint||[]).forEach(p=>{const q=pr([p[0],p[1]]);if(!q)return;c.beginPath();c.arc(q[0],q[1],4.5,0,7);c.fillStyle='#e2a11f';c.fill();c.strokeStyle='#fff';c.lineWidth=1.5;c.stroke();lab(q[0],q[1]-9,p[2],'#7a5200')});
+  if(showAns){c.strokeStyle=G;c.fillStyle=G;c.lineWidth=3;c.setLineDash([8,5]);c.lineCap='round';
+   const poly=a=>{c.beginPath();let pv=null;a.forEach(p=>{const q=pr(p);if(!q)return;if(pv&&Math.abs(q[0]-pv[0])<w*.5)c.lineTo(q[0],q[1]);else c.moveTo(q[0],q[1]);pv=q});c.stroke()};
+   const arrow=(a,b)=>{const p=pr(a),q=pr(b);c.setLineDash([]);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();const an=Math.atan2(q[1]-p[1],q[0]-p[0]);c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-13*Math.cos(an-.45),q[1]-13*Math.sin(an-.45));c.lineTo(q[0]-13*Math.cos(an+.45),q[1]-13*Math.sin(an+.45));c.closePath();c.fill()};
+   if(T.ty==='lat'){poly(d3.range(-29,330,3).map(l=>[l>180?l-360:l,T.v]).filter(p=>T.m==='w'||(p[0]>=122&&p[0]<=151)));const q=pr([T.m==='w'?-150:147,T.v]);lab(q[0],q[1]-7,'正しい位置',G)}
+   else if(T.ty==='lon'){poly(d3.range(-88,89,2).map(l=>[T.v,l]).filter(p=>T.m==='w'||(p[1]>=24&&p[1]<=46)));const q=pr([T.v,T.m==='w'?-55:27]);lab(q[0],q[1],'正しい位置',G)}
+   else if(T.ty==='dir'){T.ans.forEach(a=>arrow(a[0],a[1]))}
+   else if(T.ty==='seg'){poly([T.a,T.b])}
+   else{const A=ansPts(T);poly(A);if(T.dirn)arrow(A[A.length-3],A[A.length-1])}}
+  c.restore()}}
+
+/* ---------- 要点の中の白地図・漢字 ---------- */
+GM.m=function(el,x,gid,lab){const T=x.T,head=()=>`<div class="gh"><span>🗺 白地図にかく</span>${S.gm['map:'+T.id]?'<span class="dn">✓</span>':''}</div><div class="q">${T.p}</div>`;
+ el.innerHTML=head()+'<div class="btns"><button class="btn alt go">✏️ 白地図を開いてかく</button></div>';
+ el.onclick=e=>{if(!e.target.closest('.go'))return;Snd.tick();el.onclick=null;
+  el.innerHTML=head()+`<div class="mp"></div><div class="btns"><button class="btn chk1">答え合わせ</button>${T.hint?'<button class="btn ghost hn">ヒント</button>':''}</div><div class="fb"></div>`;
+  const pad=Pad($('.mp',el),{ratio:T.m==='w'?.5:.94,bg:mapBg(T.m),color:'#d8452a',lw:3});let hint=false;
+  const hn=$('.hn',el);if(hn)hn.onclick=()=>{Snd.pop();hint=true;pad.over=mapOver(T,false,true);pad.draw()};
+  $('.chk1',el).onclick=()=>{const r=mapJudge(T,pad);if(r.ok===null){Snd.tick();$('.fb',el).innerHTML=`<div class="exp">${r.msg}</div>`;return}
+   pad.over=mapOver(T,true,true);pad.draw();if(r.ok){S.gm['map:'+T.id]=1;save();$('.gh',el).innerHTML='<span>🗺 白地図にかく</span><span class="dn">✓</span>'}recx('白地図',T.n,r.ok,labChap(lab));if(!r.ok)Snd.ng();
+   $('.fb',el).innerHTML=`<div class="exp"><span class="verdict ${r.ok?'ok':'ng'}">${r.ok?'合格！':'おしい'}</span><br>${r.msg}<br><span style="color:#12924f;font-weight:700">緑の線</span>が正しい位置。<br><br>${T.ex}</div><div class="btns"><button class="btn alt ag">もう一度かく</button></div>`;
+   $('.ag',el).onclick=()=>{Snd.tick();pad.clear();if(hint){pad.over=mapOver(T,false,true);pad.draw()}$('.fb',el).innerHTML=''}}}};
+GM.k=function(el,x,gid,lab){const pool=KJ.filter(k=>k[0]===lab),st=k=>S.gx['漢字｜'+k[2]],H='<div class="gh"><span>✏️ この節の漢字を書く</span>';
+ const menu=()=>{const ok=pool.filter(k=>st(k)&&st(k).last).length;el.onclick=null;el.innerHTML=H+`${ok===pool.length?'<span class="dn">✓</span>':''}</div><div class="q">よみと手がかりを見て、マスに漢字で書こう。答えとくらべて自分で○×をつけます。</div><div class="note">書けた ${ok}/${pool.length}語</div><div class="btns"><button class="btn alt go">✏️ 書いてみる</button></div>`;$('.go',el).onclick=()=>{Snd.tick();run()}};
+ const run=()=>{const fresh=pool.filter(k=>!(st(k)&&st(k).last));let q=shuffle(fresh).concat(shuffle(pool.filter(k=>!fresh.includes(k)))).slice(0,8);const total=q.length;let okc=0;const again={};
+  const draw=()=>{if(!q.length){Snd.fan();burst(40);el.innerHTML=H+`</div><div class="q">${total}語中、1回で書けた語 <b>${okc}</b>語</div><div class="btns"><button class="btn alt go">つづけて書く</button><button class="btn ghost en">とじる</button></div>`;$('.go',el).onclick=()=>{Snd.tick();run()};$('.en',el).onclick=()=>{Snd.tick();menu()};return}
+   const k=q[0],n=[...k[2]].length;el.onclick=null;
+   el.innerHTML=H+`<span class="note" style="letter-spacing:0">のこり ${q.length}</span></div><div class="kjq"><div class="yomi">${k[1]}</div><div class="hint">${k[3]}（${n}字）</div></div><div class="kp1"></div><div class="btns"><button class="btn sh">答えを見る</button></div><div class="fb"></div>`;
+   Pad($('.kp1',el),{h:w=>Math.max(84,Math.min(150,(w-12)/n)+12),bg:bgCells(n),lw:3.4});
+   $('.sh',el).onclick=()=>{Snd.pop();$('.sh',el).style.display='none';$('.fb',el).innerHTML=`<div class="kjans">${k[2]}</div><div class="note" style="text-align:center">1字ずつ、形をくらべよう。</div><div class="btns" style="justify-content:center"><button class="btn alt" data-s="1">○ 書けた</button><button class="btn ghost" data-s="0">× もう一度</button></div>`;
+    $('.fb',el).onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const ok=b.dataset.s==='1';recx('漢字',k[2],ok,labChap(lab));q.shift();if(ok){if(!again[k[2]])okc++}else if(!again[k[2]]){again[k[2]]=1;q.push(k)}draw()}}};
+  draw()};
+ menu()};
+
+/* ---------- 既存の画面への組みこみ ---------- */
+{const bb=buildBody;buildBody=function(){bb();
+  const use=$('#s-home .card');if(use)use.innerHTML='<b>使い方</b><br>① 章をえらぶ → ② 各ラボの<b>実験</b>を動かす → ③ <b>要点</b>を上から順に進める。<br>　🎯<b>予想</b>してから読む／赤い空らんをタップ（全部めくると📷<b>写真</b>）／🔗<b>なぜ？をつなぐ</b>／🗂<b>仕分け</b><br>　✏️ Apple Pencil（指でも可）：🗺<b>白地図にかく</b>／なぜ？を<b>一文で書く</b>／節の最後に<b>漢字を書く</b><br>　<b style="color:#8a6a12">＋加筆</b>（黄色のカード）は「Step3を解くカギ」<br>④ <b>Step3道場</b>で類題（記述は手で書く）。';
+  $$('section[id^="s-"] > h3').forEach(h=>{if(h.textContent.startsWith('要点'))h.textContent='要点　予想して、めくって、つないで、書いて確認'})}}
+{const rp=renderParent;renderParent=function(){rp();const par=$('#par');
+  const kinds=['予想','なぜ','仕分け','白地図','手書き記述','手書き（なぜ）','漢字'];
+  const rows=kinds.map(kd=>{const ks=Object.keys(S.gx).filter(k=>k.startsWith(kd+'｜'));if(!ks.length)return'';const ok=ks.filter(k=>S.gx[k].last).length,ng=ks.filter(k=>!S.gx[k].last).map(k=>k.split('｜')[1]);return`<tr><td>${kd}</td><td>○${ok}　×${ng.length}</td><td class="note">${ng.length?'まだ：'+ng.join('、'):''}</td></tr>`}).join('');
+  const first=$('b',par).nextElementSibling;first.insertAdjacentHTML('afterend',`<p class="note">要点の中には、予想・なぜ？をつなぐ・仕分けのギミックと、写真（ふせんを全部めくると表示。Wikipediaの記事の代表画像を通信で取得）を組みこんでいます。白地図・漢字・一文の手書き（Apple Pencil対応）も、関係する要点の場所に入れています。</p><b>ギミックと手書き（項目ごとの直近の結果）</b><table>${rows||'<tr><td class="note">まだ記録がありません</td></tr>'}</table><div class="btns"><button class="btn ghost" id="phall">写真の一覧を確かめる（${PHOTO.length}枚）</button></div><div id="phlist" class="phgrid"></div>`);
+  $('#phall').onclick=()=>{Snd.tick();const h=$('#phlist');h.innerHTML='';PHOTO.forEach((p,i)=>{const d=document.createElement('div');h.appendChild(d);phFig(d,i).then(ok=>{if(!ok)d.innerHTML=`<div class="note">× 取得できず：${p[1]}（${p[0]}）</div>`})})};
+  const pb=$('#preset'),old=pb.onclick;pb.onclick=()=>{if(pb.dataset.sure){S.gm={};S.gx={}}old()}}}
+{const ts=tsv;tsv=function(){const x=new Date(),now=`${x.getFullYear()}/${x.getMonth()+1}/${x.getDate()} ${x.getHours()}:${String(x.getMinutes()).padStart(2,'0')}`;return ts()+Object.keys(S.gx).map(k=>'\n'+[now,k.split('｜')[0],k.split('｜')[1],`正解${S.gx[k].ok}／不正解${S.gx[k].ng}`].join('\t')).join('')}}
+
 boot();
 </script>
 </body></html>
