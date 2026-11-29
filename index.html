@@ -1279,8 +1279,9 @@ const Snd={ctx:null,
 };
 /* ===== スプレッドシートへの自動記録 ===== */
 const GK='chiri-all-gas',GQ='chiri-all-gasq';
+const GAS_DEFAULT='https://script.google.com/macros/s/AKfycbzKqNpi6qhKJReJr7385qp89xOvKfg06FW299874G8ybYiqbKqqVpsgSoodeYRSgXSNeQ/exec';
 const Gas={url:'',q:[],busy:false,
- init(){try{this.url=localStorage.getItem(GK)||'';this.q=JSON.parse(localStorage.getItem(GQ)||'[]')}catch(e){}
+ init(){try{this.url=localStorage.getItem(GK)||GAS_DEFAULT;this.q=JSON.parse(localStorage.getItem(GQ)||'[]')}catch(e){}
   const m=new URLSearchParams(location.search).get('gas');if(m&&/^https:\/\/script\.google\.com\//.test(m)){this.set(m);try{history.replaceState(null,'',location.pathname)}catch(e){}}this.flush()},
  set(u){this.url=u;try{localStorage.setItem(GK,u)}catch(e){}},
  keep(){try{localStorage.setItem(GQ,JSON.stringify(this.q.slice(-500)))}catch(e){}},
